@@ -20,6 +20,7 @@ const icons = {
   reasoning:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
   english:'<path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h7"/>',
   check:'<path d="M22 11a10 10 0 1 1-6-9M22 4L12 14l-3-3"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/>',
   bolt:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
   book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
   menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
@@ -75,11 +76,13 @@ function buildNav() {
     home:[exam,'index.html'], syllabus:['Syllabus','syllabus.html'], papers:['PYQs','pyqs.html'],
     mock:['Mock Test','cbt.html?tab=mock'], personal:['Personal CBT','cbt.html?tab=personal'],
     tracker:['2027 Tracker','cbt.html?tab=tracker'], books:['Book Studio','cbt.html?tab=books'],
-    study:['Study tracker',nimcet?'study.html':'COURSE/course.html'], yield:['High-yield','topics.html']
+    study:['Study tracker',nimcet?'study.html':'COURSE/course.html'], yield:['High-yield','topics.html'],
+    plan:['30-Day Plan','plan.html']
   };
   const visible = nimcet ? ['syllabus','papers','mock','study','books','yield'] :
-    page === 'study' ? ['syllabus','papers','study'] :
-    page === 'cbt' ? ['syllabus','papers','mock','books'] : Object.keys(links).slice(1,7);
+    page === 'study' ? ['syllabus','plan','papers','study'] :
+    page === 'cbt' ? ['syllabus','plan','papers','mock','books'] :
+    ['syllabus','plan','papers','mock','personal','tracker','books'];
   const nav = ids => ids.map(id => `<a class="navlink" href="${links[id][1]}" ${tab===id?'aria-current="page"':''}>${links[id][0]}</a>`).join('');
   const start = page === 'study' ? '<a class="start" href="pyqs.html?year=2026">Practice 2026 →</a>' :
     '<a class="start" href="cbt.html?tab=mock">Start Mock Test →</a>';
@@ -110,7 +113,7 @@ function buildNav() {
   matchMedia('(min-width:1151px)').addEventListener('change', () => toggle(false));
   $('#footer').innerHTML = `<div class="wrap">
     <a href="https://futureiqra.in/">© Future Iqra</a><a href="syllabus.html">Syllabus</a>
-    <a href="${links.study[1]}">Tracker</a><a href="pyqs.html">Solved PYQs</a>
+    ${nimcet?'':'<a href="plan.html">30-Day Plan</a>'}<a href="${links.study[1]}">Tracker</a><a href="pyqs.html">Solved PYQs</a>
     <a href="${nimcet?'../index.html':'nimcet/index.html'}">${nimcet?'CUET-PG':'NIMCET'}</a><a href="${hub}jeca/index.html">WB JECA</a></div>`;
   $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 }

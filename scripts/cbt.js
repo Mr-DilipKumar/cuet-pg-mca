@@ -26,13 +26,13 @@ function createTest(mode) {
   const sample=(subject,n)=>pick(QUESTIONS.filter(q=>q.subject===subject),n);
   return mode==='full'?[...sample('math',20),...sample('cs',35),...sample('reasoning',20)]:sample(mode,25);
 }
-function previewTest(mode) {
+function previewTest(mode,planned) {
   if(nimcet)return previewNimcet(mode);
-  const list=createTest(mode);
-  const title=presets[mode] || 'CUET-PG '+mode+' Paper';
+  const list=planned?planned.practice.map(id=>questions.get(id)):createTest(mode);
+  const title=planned?'Day '+planned.day+' · '+planned.title:presets[mode] || 'CUET-PG '+mode+' Paper';
   const minutes=list.length*1.2;
-  const d=dialog(`<span class="blue">Official NTA CUET-PG 2027 CBT Instructions</span>
-    <h2>${title}</h2>
+  const d=dialog(`<span class="blue">CUET-PG • SCQP09 practice test</span>
+    <h2>${esc(title)}</h2>
     <p><b>${list.length} Questions • ${list.length*4} Marks • ${minutes} Minutes • +4 / -1</b></p>
     <p><b>Marking scheme</b> &nbsp; A correct answer earns 4 marks. An incorrect answer costs 1 mark. Unanswered questions score 0.</p>
     <p>Use the palette to move between questions. Answers marked for review also count when you submit. You can switch languages at any time.</p>
@@ -42,7 +42,7 @@ function previewTest(mode) {
   $('#begin').onclick=()=>{
     const medium=$('#medium').value;
     d.close();
-    runTest({title,ids:list.map(q=>q.id),start:Date.now(),duration:minutes*60,lang:medium,answers:{},flagged:[],index:0,visited:[]});
+    runTest({title,planDay:planned?.day,ids:list.map(q=>q.id),start:Date.now(),duration:minutes*60,lang:medium,answers:{},flagged:[],index:0,visited:[]});
   };
 }
 function resultFor(a) {
@@ -230,6 +230,7 @@ function analysis(a) {
   main.innerHTML=`<section class="panel results">
     <div class="spread row"><h1>Test Analysis</h1><div class="row"><button class="btn" id="return">← Back to Mock Tests</button><button class="btn primary" id="print-result">Print / Save PDF</button></div></div>
     <p>${esc(a.title)} • ${clockText(a.elapsed)} • ${new Date(a.start).toLocaleString()}</p>
+    ${a.planDay?`<a class="more" href="plan.html?day=${Number(a.planDay)}">← Return to Day ${Number(a.planDay)}</a>`:''}
     <div class="notice"><h2>${s.marks} / ${s.total} marks · ${s.accuracy}% accuracy</h2>
       ${s.right} correct · ${s.wrong} wrong · ${s.skipped} skipped</div>
     <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Correct / total</th><th>Wrong</th><th>Skipped</th><th>Marks</th><th>Accuracy</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -264,5 +265,11 @@ function analysis(a) {
 }
 
 if(tab==='books') bookStudio();
-else if(tab==='mock'||nimcet) dashboard();
-else memberPage();
+else if(tab==='mock'||nimcet) {
+  dashboard();
+  const planned=!nimcet&&CUET_PLAN.find(d=>d.timed&&d.day===Number(params.get('plan')));
+  if(planned&&$('.mock-intro')){
+    if($('#resume'))toast('Resume and finish the current test before starting another.');
+    else previewTest(null,planned);
+  }
+}else memberPage();

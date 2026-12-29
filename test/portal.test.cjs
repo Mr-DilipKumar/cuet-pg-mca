@@ -55,7 +55,7 @@ test('each checklist item has a distinct ID and all syllabus topics are present'
   assert.equal(syllabus.flatMap(topics).length,106);
 });
 test('local page scripts, styles and links resolve',()=>{
-  for(const f of ['index.html','COURSE/course.html','cbt.html','pyqs.html','syllabus.html']) {
+  for(const f of ['index.html','COURSE/course.html','cbt.html','pyqs.html','syllabus.html','plan.html']) {
     for(const [,url] of read(f).matchAll(/(?:href|src)="([^"?#]+)/g)) {
       if(url==='../'||url.startsWith('https:'))continue;
       assert.ok(fs.existsSync(path.join(root,url)),url);

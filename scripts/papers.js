@@ -101,7 +101,9 @@ function topicDialog(item) {
   render();
 }
 function practice() {
-  const base = year ? QUESTIONS.filter(q=>q.year===year) : byRecent;
+  const planned=CUET_PLAN.find(d=>d.day===Number(params.get('plan'))&&!d.timed);
+  const base = planned ? planPractice(planned).map(id=>questions.get(id)) :
+    year ? QUESTIONS.filter(q=>q.year===year) : byRecent;
   const validSubjects = Object.keys(subjects).filter(id=>base.some(q=>q.subject===id));
   const inUrl = params.get('subject');
   let subject = validSubjects.find(id=>[id,names[id],subjects[id]].includes(inUrl)) || 'all';
@@ -113,7 +115,9 @@ function practice() {
   let current = [];
   main.innerHTML = `<section class="solver">
     <div class="spread solver-bar">
-      <div class="row"><a class="small-btn" href="pyqs.html">← All papers</a><h2>CUET-PG ${year||'Topic-wise'} Solved Paper • SCQP09</h2></div>
+      <div class="row">${planned?
+        `<a class="small-btn" href="plan.html?day=${planned.day}">← Day ${planned.day} plan</a><h2>${esc(planned.title)} · ${base.length} PYQs</h2>`:
+        `<a class="small-btn" href="pyqs.html">← All papers</a><h2>CUET-PG ${year||'Topic-wise'} Solved Paper • SCQP09</h2>`}</div>
       <div class="row paper-actions">
         <div class="row" id="languages"></div>
         <input id="search" type="search" placeholder="Search questions or topics" aria-label="Search questions or topics">
@@ -122,6 +126,7 @@ function practice() {
     </div>
     <div class="row" id="subject-tabs"></div><div id="applied"></div>
     <div class="solver-layout"><section id="cards"></section><aside id="stats"></aside></div>
+    ${planned?`<a class="btn primary" href="plan.html?day=${planned.day}">Return to Day ${planned.day} →</a>`:''}
     <div class="mobile-score spread"><span></span><button class="small-btn" id="jump">Score &amp; Jump ▲</button></div>
   </section>`;
   function stats() {
@@ -153,6 +158,7 @@ function practice() {
   }
   function update() {
     const options={year:year||'all'};
+    if(planned)options.plan=planned.day;
     if (subject!=='all') options.subject=names[subject];
     if (chapter) options.chapter=chapter;
     if (topic) options.topic=topic;

@@ -7,6 +7,14 @@ Use the exam switcher in the header to change courses. This is an unofficial stu
 - [CUET-PG](https://futureiqra.in/courses/mca-entrance-exam/CUET-PG/) includes 425 questions from 2022–2026, the syllabus, a 65-topic study tracker, timed mock tests, and Book Studio.
 - [NIMCET](https://futureiqra.in/courses/mca-entrance-exam/nimcet/) includes 2,400 questions from 2007–2026, English and Hinglish solutions, a 204-topic study tracker, timed mock tests, score planning, 48 flashcards and printable question, formula and shortcut books.
 
+## CUET-PG 30-day plan
+
+The [30-Day Plan](https://mr-dilipkumar.github.io/cuet-pg-mca/plan.html) covers all 106 local syllabus items across the subjects in the [NTA SCQP09 syllabus](https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2025/12/202512202087109989.pdf). Each of the 225 questions from 2024–26 contributes once to its primary topic group in `data/plan.js`. The observed counts of 105 computer science, 70 maths and 50 reasoning questions guide the allocation of 11, 8 and 5 study days. The percentages are historical and can change.
+
+Lessons use the 2024 and 2025 papers plus selected questions from the two earlier papers. Days 7 and 14 test previous lessons, Days 21 and 28 revisit complete papers, and Day 29 uses the reserved 2026 paper. Day 30 prioritises errors and skipped questions from that mock. The daily completion list uses `cuet:plan-days`, separate from the topic checklist. Select **All 30 days** for the overview or **Print / PDF** for the weekly schedule.
+
+## NIMCET practice
+
 NIMCET mixed mocks select 50 maths, 40 reasoning, 20 computer and 10 English questions. They prioritise questions unseen in previous mocks. Maths has 70 minutes, reasoning has 30 minutes and the final two subjects share 20 minutes. Historical papers retain their original subject counts. Scores use the current weight for each original section, so historical totals can vary. The score planner assumes all other questions are skipped and does not predict admissions.
 
 The revised syllabus covers 2,279 NIMCET questions. Another 121 are labelled Legacy. Questions may test a topic from a different subject than the original exam section. Topic links include all matching questions. The completed-topic review uses your own study checklist.
