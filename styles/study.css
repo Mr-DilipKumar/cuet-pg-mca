@@ -1,0 +1,36 @@
+.controls {gap:16px; padding:16px}
+.controls input {flex:1 1 280px}
+[data-page=study] .controls input {order:1}
+.subject {margin:28px 0}
+.subject-title {margin-bottom:16px}
+.subject-name {display:flex;align-items:center;gap:12px}
+.subject-name h2 {font:750 23px/1.3 var(--title)}
+.subject-name p {font-size:14px;color:var(--gray)}
+.chapter {background:white;padding:19px 22px;margin-bottom:12px;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 20px #0f172a09}
+.chapter h3,.chapter strong,#progress>div:first-child strong {font:700 18px/1.4 var(--title)}
+.topics {margin-top:16px}
+.topic {padding:7px 12px;font-size:14px;border:1px solid #e8eef4;background:var(--light);border-radius:10px;color:#334155}
+.chapter summary {display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chapter summary::after {content:'+';color:var(--green);font-size:22px}
+.chapter[open] summary::after {content:'−'}
+.checklist {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.checklist label {display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer}
+.checklist input {width:18px;height:18px;flex:none}
+.checklist small {margin-left:auto;font-size:11px;padding:4px 7px;flex:none}
+.checklist label:hover,.checklist label:has(:checked) {background:var(--mint);border-color:var(--edge)}
+#progress .spread {font-size:13px;font-weight:600;color:var(--gray)}
+#progress strong {color:var(--ink)}
+#progress>div:first-child span {font-size:14px;color:var(--green)}
+#progress .meter {margin:10px 0}
+#progress>div:first-child .meter {height:10px;margin:16px 0 24px}
+#progress .three>div:last-child .meter div {background:var(--gray)}
+@media(max-width:1000px){.checklist,#progress .three {grid-template-columns:1fr;gap:7px}}
+@media(max-width:760px){
+  .subject-title,.chapter .spread,#progress>div:first-child .spread,.chapter summary .row {flex-direction:column;align-items:flex-start;gap:8px}
+  .subject-name {align-items:flex-start}
+  .symbol {width:35px;height:35px}
+  .chapter {padding:14px}
+  .checklist label {display:grid;grid-template-columns:18px 1fr;padding:11px}
+  .checklist small {grid-column:2;margin:0;justify-self:start}
+  #progress .three span {white-space:nowrap}
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <!-- Circle 1: Center (200, 100), radius 70 -->
+  <circle cx="200" cy="100" r="70" fill="#dbeafe" fill-opacity="0.5" stroke="#1d4ed8" stroke-width="2"/>
+  <!-- Circle 2: Center (100, 100), radius 30 (touches at 130, 100) -->
+  <!-- Distance = 100, r1+r2 = 70+30 = 100 -->
+  <circle cx="100" cy="100" r="30" fill="#bbf7d0" fill-opacity="0.5" stroke="#16a34a" stroke-width="2"/>
+  <!-- Center dots -->
+  <circle cx="200" cy="100" r="4" fill="#1e3a8a"/>
+  <circle cx="100" cy="100" r="4" fill="#166534"/>
+  <circle cx="130" cy="100" r="4" fill="#dc2626"/>
+  <!-- Line of centers -->
+  <line x1="50" y1="100" x2="290" y2="100" stroke="#6b7280" stroke-dasharray="4" stroke-width="1.5"/>
+  <!-- Transverse tangent at point of contact -->
+  <line x1="130" y1="20" x2="130" y2="180" stroke="#dc2626" stroke-width="2"/>
+  <!-- Two Direct tangents -->
+  <line x1="60" y1="35" x2="280" y2="35" stroke="#9333ea" stroke-width="2"/>
+  <line x1="60" y1="165" x2="280" y2="165" stroke="#9333ea" stroke-width="2"/>
+  <text x="200" y="120" font-family="Arial" font-size="12" fill="#1e3a8a" text-anchor="middle">C1, r1=4</text>
+  <text x="100" y="120" font-family="Arial" font-size="12" fill="#166534" text-anchor="middle">C2, r2=1</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <line x1="30" y1="190" x2="280" y2="190" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="60" y1="20" x2="60" y2="200" stroke="#1f2937" stroke-width="1.5"/>
+  <!-- Shaded region: y from 2 (y_px = 120) to 4 (y_px = 50) -->
+  <path d="M 60 120 L 100 120 Q 150 85 220 50 L 60 50 Z" fill="#fef08a" fill-opacity="0.6" stroke="none"/>
+  <!-- Parabola x = y^2 -->
+  <path d="M 60 190 Q 75 140 250 30" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="60" y1="120" x2="100" y2="120" stroke="#dc2626" stroke-dasharray="3" stroke-width="1.5"/>
+  <line x1="60" y1="50" x2="220" y2="50" stroke="#dc2626" stroke-dasharray="3" stroke-width="1.5"/>
+  <text x="40" y="125" font-family="Arial" font-size="12" fill="#dc2626">y=2</text>
+  <text x="40" y="55" font-family="Arial" font-size="12" fill="#dc2626">y=4</text>
+  <text x="110" y="90" font-family="Arial" font-size="14" font-weight="bold" fill="#b45309">56/3</text>
+</svg>

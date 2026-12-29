@@ -1,0 +1,64 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.join(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root,file),'utf8');
+const context = vm.createContext({subjects:{},tab:'unit'});
+for (const file of ['data/questions.js','data/syllabus.js','data/tracker.js','scripts/questions.js']) {
+  vm.runInContext(read(file),context,{filename:file});
+}
+const {bank,syllabus,tracker,score} = vm.runInContext('({bank:QUESTIONS, syllabus:SYLLABUS, tracker:TRACKER,score})',context);
+
+test('the five complete papers include bilingual choices, solutions, and diagrams', () => {
+  assert.equal(bank.length,425);
+  assert.equal(new Set(bank.map(q=>q.id)).size,425);
+  for (let y=2022;y<=2026;y++) {
+    const year=bank.filter(q=>q.year===y);
+    assert.equal(year.length,y<=2023?100:75);
+    year.forEach((q,i)=>{
+      assert.equal(q.n,i+1);
+      assert.ok(q.text.en && q.text.hi,q.id);
+      assert.equal(q.options.length,4);
+      assert.ok(q.options.every(o=>o.en && o.hi),q.id);
+      assert.ok(q.options[q.answer]);
+      assert.ok(q.solutions.length,q.id);
+      if (q.diagram) assert.match(read('assets/diagrams/'+q.id+'.svg'),/<svg/);
+    });
+  }
+  assert.equal(bank.filter(q=>q.diagram).length,37);
+});
+test('exam weightings and scores',()=>{
+  const paper=bank.filter(q=>q.year===2026);
+  assert.deepEqual(['math','cs','reasoning'].map(k=>paper.filter(q=>q.subject===k).length),[20,35,20]);
+  const s=score(paper,{'2026-1':1,'2026-2':0});
+  assert.equal(s.marks,3);
+  assert.equal(s.accuracy,50);
+  assert.equal(s.skipped,73);
+  assert.equal(score(paper,{}).accuracy,0);
+  assert.equal(score(paper,Object.fromEntries(paper.map(q=>[q.id,q.answer]))).marks,300);
+});
+test('archive explorer follows the reference syllabus and separates legacy entries',()=>{
+  const counts=new Map();
+  for(const q of bank) {
+    assert.equal(q.unit===null,q.subject==='other');
+    counts.set(q.studyChapter,(counts.get(q.studyChapter)||0)+1);
+  }
+  const stages=syllabus.flatMap(s=>s.chapters).map(c=>counts.get(c.title));
+  assert.deepEqual([...stages.slice(0,8)],[28,54,32,32,22,71,34,32]);
+  assert.equal(stages.reduce((a,n)=>a+n,0),396);
+});
+test('each checklist item has a distinct ID and all syllabus topics are present',()=>{
+  const topics=s=>s.chapters.flatMap(c=>c.topics);
+  assert.equal(new Set(tracker.flatMap(topics).map(t=>t.id)).size,65);
+  assert.equal(syllabus.flatMap(topics).length,106);
+});
+test('local page scripts, styles and links resolve',()=>{
+  for(const f of ['index.html','COURSE/course.html','cbt.html','pyqs.html','syllabus.html']) {
+    for(const [,url] of read(f).matchAll(/(?:href|src)="([^"?#]+)/g)) {
+      if(url==='../'||url.startsWith('https:'))continue;
+      assert.ok(fs.existsSync(path.join(root,url)),url);
+    }
+  }
+});

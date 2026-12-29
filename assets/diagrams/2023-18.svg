@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <!-- Figure (x) -->
+  <rect x="30" y="30" width="100" height="100" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <line x1="40" y1="75" x2="80" y2="75" stroke="#1f2937" stroke-width="2"/>
+  <line x1="80" y1="75" x2="80" y2="120" stroke="#1f2937" stroke-width="2"/>
+  <text x="80" y="155" font-family="Arial" font-size="14" text-anchor="middle">Figure (x)</text>
+  <!-- Option (1) containing the shape -->
+  <rect x="170" y="20" width="100" height="120" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <line x1="170" y1="55" x2="220" y2="55" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="220" y1="55" x2="220" y2="110" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="220" y="165" font-family="Arial" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">Option (1)</text>
+</svg>
