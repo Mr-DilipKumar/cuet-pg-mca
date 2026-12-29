@@ -110,7 +110,8 @@ function practiceBlock(d){
     action=(d.day===30?'Review ':result.skipped?'Practise ':'Review ')+ids.length+' PYQs';
   }
   return `<div class="practice-block spread"><div><strong>${d.timed?'Timed practice':d.syllabus?'PYQ practice · 30 min':'Final practice'}</strong><p>${esc(caption)}</p></div>
-    <a class="btn primary" href="${href(d)}">${action} →</a></div>`;
+    <div class="row">${d.syllabus?`<a class="btn" href="notes.html?day=${d.day}">${icon('book')} Read notes</a>`:''}
+      <a class="btn primary" href="${href(d)}">${action} →</a></div></div>`;
 }
 function detail(d){
   const done=completed.has(d.day);
@@ -122,7 +123,7 @@ function detail(d){
     ${steps(d)}${practiceBlock(d)}
     <div class="recap"><strong>${d.syllabus?'Review · 15 min':'Finish with this'}</strong> ${esc(d.review)}</div>
     ${d.syllabus?`<details class="linked"><summary>Covered syllabus topics (${d.syllabus.length})</summary>
-      <ul>${d.syllabus.map(id=>'<li>'+esc(units[id-1].topic)+'</li>').join('')}</ul>
+      <ul>${d.syllabus.map(id=>'<li><a href="notes.html?topic='+id+'">'+esc(units[id-1].topic)+' →</a></li>').join('')}</ul>
       <a href="syllabus.html#subject-${d.subject}">Open ${labels[d.subject]} syllabus →</a></details>`:''}
     <div class="day-bottom spread">
       <label><input type="checkbox" id="day-check" ${done?'checked':''}> <span>${done?'Day '+d.day+' complete':'Mark day complete'}</span></label>

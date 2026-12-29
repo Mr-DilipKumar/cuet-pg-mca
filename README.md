@@ -13,6 +13,12 @@ The [30-Day Plan](https://mr-dilipkumar.github.io/cuet-pg-mca/plan.html) covers 
 
 Lessons use the 2024 and 2025 papers plus selected questions from the two earlier papers. Days 7 and 14 test previous lessons, Days 21 and 28 revisit complete papers, and Day 29 uses the reserved 2026 paper. Day 30 prioritises errors and skipped questions from that mock. The daily completion list uses `cuet:plan-days`, separate from the topic checklist. Select **All 30 days** for the overview or **Print / PDF** for the weekly schedule.
 
+## CUET-PG revision notes
+
+[Notes](https://mr-dilipkumar.github.io/cuet-pg-mca/notes.html) has an English revision note for every syllabus topic, grouped into the 24 study lessons. Open a topic from the syllabus or use **Read notes** from a study day. Each note includes a key rule, a question with a worked solution, and an exam tip. The lesson links to the same practice set as the study day.
+
+Use the star to bookmark a topic or **Write a note** for your own reminders. Bookmarks and personal text use the local browser keys `cuet:note-bookmarks` and `cuet:note-text`. Clearing the site's browser storage removes them. Print a lesson, the filtered topics or all 106 notes with worked answers. Personal text is excluded from the printout.
+
 ## NIMCET practice
 
 NIMCET mixed mocks select 50 maths, 40 reasoning, 20 computer and 10 English questions. They prioritise questions unseen in previous mocks. Maths has 70 minutes, reasoning has 30 minutes and the final two subjects share 20 minutes. Historical papers retain their original subject counts. Scores use the current weight for each original section, so historical totals can vary. The score planner assumes all other questions are skipped and does not predict admissions.

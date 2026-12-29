@@ -9,6 +9,8 @@
 .chapter {background:white;padding:19px 22px;margin-bottom:12px;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 20px #0f172a09}
 .chapter h3,.chapter strong,#progress>div:first-child strong {font:700 18px/1.4 var(--title)}
 .topics {margin-top:16px}
+.topics a.topic:hover,.topics a.topic:focus-visible {background:var(--mint);color:var(--green);border-color:var(--edge)}
+.topics a.topic::after {content:' →';color:var(--green)}
 .topic {padding:7px 12px;font-size:14px;border:1px solid #e8eef4;background:var(--light);border-radius:10px;color:#334155}
 .chapter summary {display:flex;justify-content:space-between;align-items:center;gap:12px}
 .chapter summary::after {content:'+';color:var(--green);font-size:22px}

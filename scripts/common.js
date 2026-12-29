@@ -77,12 +77,12 @@ function buildNav() {
     mock:['Mock Test','cbt.html?tab=mock'], personal:['Personal CBT','cbt.html?tab=personal'],
     tracker:['2027 Tracker','cbt.html?tab=tracker'], books:['Book Studio','cbt.html?tab=books'],
     study:['Study tracker',nimcet?'study.html':'COURSE/course.html'], yield:['High-yield','topics.html'],
-    plan:['30-Day Plan','plan.html']
+    plan:['30-Day Plan','plan.html'], notes:['Notes','notes.html']
   };
   const visible = nimcet ? ['syllabus','papers','mock','study','books','yield'] :
-    page === 'study' ? ['syllabus','plan','papers','study'] :
-    page === 'cbt' ? ['syllabus','plan','papers','mock','books'] :
-    ['syllabus','plan','papers','mock','personal','tracker','books'];
+    page === 'study' ? ['syllabus','plan','notes','papers','study'] :
+    page === 'cbt' ? ['syllabus','plan','notes','papers','mock','books'] :
+    ['syllabus','plan','notes','papers','mock','personal','tracker','books'];
   const nav = ids => ids.map(id => `<a class="navlink" href="${links[id][1]}" ${tab===id?'aria-current="page"':''}>${links[id][0]}</a>`).join('');
   const start = page === 'study' ? '<a class="start" href="pyqs.html?year=2026">Practice 2026 →</a>' :
     '<a class="start" href="cbt.html?tab=mock">Start Mock Test →</a>';
@@ -113,7 +113,7 @@ function buildNav() {
   matchMedia('(min-width:1151px)').addEventListener('change', () => toggle(false));
   $('#footer').innerHTML = `<div class="wrap">
     <a href="https://futureiqra.in/">© Future Iqra</a><a href="syllabus.html">Syllabus</a>
-    ${nimcet?'':'<a href="plan.html">30-Day Plan</a>'}<a href="${links.study[1]}">Tracker</a><a href="pyqs.html">Solved PYQs</a>
+    ${nimcet?'':'<a href="plan.html">30-Day Plan</a><a href="notes.html">Notes</a>'}<a href="${links.study[1]}">Tracker</a><a href="pyqs.html">Solved PYQs</a>
     <a href="${nimcet?'../index.html':'nimcet/index.html'}">${nimcet?'CUET-PG':'NIMCET'}</a><a href="${hub}jeca/index.html">WB JECA</a></div>`;
   $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 }

@@ -56,7 +56,7 @@ main.wrap {padding-block:24px 64px}
 .navbar .brand {margin-right:12px}
 .desktop .navlink {padding-inline:10px}
 body:not([data-exam]) .desktop nav {gap:3px}
-body:not([data-exam]) .desktop .navlink {padding-inline:8px}
+body:not([data-exam]) .desktop .navlink {padding-inline:6px}
 @media(min-width:1151px) and (max-width:1230px){
   body:not([data-exam]) .desktop .navlink {padding-inline:5px;font-size:12px}
   body:not([data-exam]) .navbar .brand {margin-right:0}

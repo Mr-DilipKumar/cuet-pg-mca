@@ -116,7 +116,7 @@ function practice() {
   main.innerHTML = `<section class="solver">
     <div class="spread solver-bar">
       <div class="row">${planned?
-        `<a class="small-btn" href="plan.html?day=${planned.day}">← Day ${planned.day} plan</a><h2>${esc(planned.title)} · ${base.length} PYQs</h2>`:
+        `<a class="small-btn" href="plan.html?day=${planned.day}">← Day ${planned.day} plan</a>${planned.syllabus?`<a class="small-btn" href="notes.html?day=${planned.day}">Read notes</a>`:''}<h2>${esc(planned.title)} · ${base.length} PYQs</h2>`:
         `<a class="small-btn" href="pyqs.html">← All papers</a><h2>CUET-PG ${year||'Topic-wise'} Solved Paper • SCQP09</h2>`}</div>
       <div class="row paper-actions">
         <div class="row" id="languages"></div>

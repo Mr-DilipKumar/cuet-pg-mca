@@ -8,8 +8,9 @@ const labels = tracking
 const input = tracking ? 'Search chapters or topics' : 'Search topics, e.g. AVL, matrices, paging';
 const heading = tracking
   ? intro('Study <span>tracker</span>', 'Tick each topic as you finish it. Your progress is saved in this browser.', 'pyqs.html', 'Browse PYQs')
-  : intro('MCA <span>syllabus</span>', 'Explore the SCQP09 topics. Filter by overlap with NIMCET or search for a specific skill.', 'COURSE/course.html', 'Open study tracker');
+  : intro('MCA <span>syllabus</span>', 'Select a topic to read its revision notes, try a worked example and practise related questions.', 'COURSE/course.html', 'Open study tracker');
 let filter = 'all';
+let syllabusId=0;
 
 function chapterCard(ch) {
   const badge = `<span class="badge ${ch.shared?'':'amber'}">${esc(ch.badge)}</span>`;
@@ -17,7 +18,7 @@ function chapterCard(ch) {
   const kind = ch.shared ? 'shared' : 'exclusive';
   if (!tracking) return `<article class="chapter" data-kind="${kind}">
     <div class="spread">${name}${badge}</div>
-    <div class="row topics">${ch.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}</div>
+    <div class="row topics">${ch.topics.map(t => `<a class="topic" href="notes.html?topic=${++syllabusId}" title="Read revision notes">${esc(t)}</a>`).join('')}</div>
   </article>`;
   return `<details class="chapter" data-kind="${kind}" open>
     <summary><span class="row"><strong>${esc(ch.title)}</strong>${badge}</span></summary>
