@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320">
+
+  <defs>
+    <clipPath id="clipZ">
+      <circle cx="180" cy="212" r="76"/>
+    </clipPath>
+  </defs>
+
+  <!-- Shaded region: Z intersect (X union Y) -->
+  <g clip-path="url(#clipZ)">
+    <circle cx="136" cy="128" r="76" fill="#1e293b"/>
+    <circle cx="224" cy="128" r="76" fill="#1e293b"/>
+  </g>
+
+  <!-- Circle outlines -->
+  <circle cx="136" cy="128" r="76" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <circle cx="224" cy="128" r="76" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+  <circle cx="180" cy="212" r="76" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+
+  <!-- White inner stroke on intersection arcs for crisp visibility inside dark shading -->
+  <g clip-path="url(#clipZ)" opacity="0.55">
+    <circle cx="136" cy="128" r="76" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="224" cy="128" r="76" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+  </g>
+
+  <!-- Labels -->
+  <text x="112" y="118" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">X</text>
+  <text x="248" y="118" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Y</text>
+  <text x="180" y="248" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Z</text>
+</svg>

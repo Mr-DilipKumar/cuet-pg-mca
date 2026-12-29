@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 155" width="520" height="155" style="background:#ffffff;font-family:Arial,sans-serif">
+  <!-- Input X and main bus -->
+  <text x="26" y="42" font-size="18" font-weight="bold" fill="#0f172a">X</text>
+  <line x1="46" y1="36" x2="105" y2="36" stroke="#0f172a" stroke-width="2"/>
+  <!-- Vertical drop from X to lower bus -->
+  <circle cx="64" cy="36" r="3" fill="#0f172a"/>
+  <line x1="64" y1="36" x2="64" y2="128" stroke="#0f172a" stroke-width="2"/>
+  <line x1="64" y1="58" x2="105" y2="58" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="64" cy="58" r="3" fill="#0f172a"/>
+  <!-- Bottom bus feeding Gate 2 and Gate 3 -->
+  <line x1="64" y1="128" x2="335" y2="128" stroke="#0f172a" stroke-width="2"/>
+  <line x1="205" y1="128" x2="205" y2="82" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="205" cy="128" r="3" fill="#0f172a"/>
+  <line x1="205" y1="82" x2="232" y2="82" stroke="#0f172a" stroke-width="2"/>
+  <line x1="335" y1="128" x2="335" y2="104" stroke="#0f172a" stroke-width="2"/>
+  <line x1="335" y1="104" x2="362" y2="104" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Gate 1 (XOR) -->
+  <path d="M 94,22 Q 108,47 94,72" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M 102,22 Q 116,47 102,72 L 128,72 Q 156,72 174,47 Q 156,22 128,22 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Output of Gate 1 to Gate 2 -->
+  <line x1="174" y1="47" x2="232" y2="47" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Gate 2 (XOR) -->
+  <path d="M 222,36 Q 236,64 222,92" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M 230,36 Q 244,64 230,92 L 256,92 Q 284,92 302,64 Q 284,36 256,36 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Output of Gate 2 to Gate 3 -->
+  <line x1="302" y1="64" x2="362" y2="64" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Gate 3 (XOR) -->
+  <path d="M 352,56 Q 366,84 352,112" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <path d="M 360,56 Q 374,84 360,112 L 386,112 Q 414,112 432,84 Q 414,56 386,56 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+  <!-- Output F -->
+  <line x1="432" y1="84" x2="478" y2="84" stroke="#0f172a" stroke-width="2"/>
+  <text x="488" y="90" font-size="18" font-weight="bold" fill="#0f172a">F</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330">
+
+  <text x="205" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">SALE PRICE BREAK-UP OF CAR</text>
+  <path d="M 205 165 L 205.00 80.00 A 85 85 0 0 1 273.77 115.04 Z" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="241.8" y1="92.8" x2="249.9" y2="76.8" stroke="#475569" stroke-width="1"/>
+  <text x="256.3" y="67.9" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start">Chassis (15%)</text>
+  <path d="M 205 165 L 273.77 115.04 A 85 85 0 0 1 273.77 214.96 Z" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="286.0" y1="165.0" x2="304.0" y2="165.0" stroke="#475569" stroke-width="1"/>
+  <text x="318.0" y="165.0" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start">Transmission (20%)</text>
+  <path d="M 205 165 L 273.77 214.96 A 85 85 0 0 1 136.23 214.96 Z" fill="#fca5a5" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="205.0" y1="246.0" x2="205.0" y2="264.0" stroke="#475569" stroke-width="1"/>
+  <text x="205.0" y="274.0" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">Engine Cost (30%)</text>
+  <path d="M 205 165 L 136.23 214.96 A 85 85 0 0 1 120.00 165.00 Z" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="128.0" y1="190.0" x2="110.8" y2="195.6" stroke="#475569" stroke-width="1"/>
+  <text x="97.5" y="198.7" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="end">Margin (10%)</text>
+  <path d="M 205 165 L 120.00 165.00 A 85 85 0 0 1 205.00 80.00 Z" fill="#e9d5ff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="147.7" y1="107.7" x2="135.0" y2="95.0" stroke="#475569" stroke-width="1"/>
+  <text x="125.1" y="87.9" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="end">Miscellaneous (25%)</text>
+  <text x="615" y="30" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">COST BREAK-UP OF TRANSMISSION</text>
+  <path d="M 615 165 L 615.00 80.00 A 85 85 0 0 1 683.77 115.04 Z" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="651.8" y1="92.8" x2="659.9" y2="76.8" stroke="#475569" stroke-width="1"/>
+  <text x="666.3" y="67.9" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start">Gear Box (15%)</text>
+  <path d="M 615 165 L 683.77 115.04 A 85 85 0 0 1 700.00 165.00 Z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="692.0" y1="140.0" x2="709.2" y2="134.4" stroke="#475569" stroke-width="1"/>
+  <text x="722.5" y="131.3" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start">Other (10%)</text>
+  <path d="M 615 165 L 700.00 165.00 A 85 85 0 0 1 588.73 245.84 Z" fill="#fde68a" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="662.6" y1="230.5" x2="673.2" y2="245.1" stroke="#475569" stroke-width="1"/>
+  <text x="681.4" y="253.2" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start">Clutch (30%)</text>
+  <path d="M 615 165 L 588.73 245.84 A 85 85 0 0 1 546.23 115.04 Z" fill="#fca5a5" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="538.0" y1="190.0" x2="520.8" y2="195.6" stroke="#475569" stroke-width="1"/>
+  <text x="507.5" y="198.7" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="end">Brake (30%)</text>
+  <path d="M 615 165 L 546.23 115.04 A 85 85 0 0 1 615.00 80.00 Z" fill="#bbf7d0" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="578.2" y1="92.8" x2="570.1" y2="76.8" stroke="#475569" stroke-width="1"/>
+  <text x="563.7" y="67.9" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="end">Tyre (15%)</text>
+  <text x="410" y="312" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1e293b" text-anchor="middle">Price of Car = Rs. 1,00,000</text>
+</svg>

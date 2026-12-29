@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" width="680" height="410">
+
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 20px; font-weight: bold; fill: #111; }
+      .lbl { font-family: Arial, Helvetica, sans-serif; font-size: 18px; fill: #111; text-anchor: middle; }
+      .box { fill: #ffffff; stroke: #111; stroke-width: 2; }
+      .ln { fill: none; stroke: #111; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <text x="26" y="34" class="title">Problem Figures:</text>
+
+  <!-- Problem Fig 1 -->
+  <g transform="translate(26,50)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <polyline points="62,98 62,22 88,22" class="ln"/>
+    <polygon points="94,22 85,15.9 85,28.1" fill="#111"/>
+    <line x1="94" y1="60" x2="32" y2="60" class="ln"/>
+    <polygon points="24,60 33,53.9 33,66.1" fill="#111"/>
+    <circle cx="101" cy="60" r="6.5" fill="#fff" stroke="#111" stroke-width="2.2"/>
+    <text x="65" y="144" class="lbl">1</text>
+  </g>
+
+  <!-- Problem Fig 2 (180 deg rotation of Fig 1) -->
+  <g transform="translate(156,50)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <polyline points="68,22 68,98 42,98" class="ln"/>
+    <polygon points="36,98 45,91.9 45,104.1" fill="#111"/>
+    <line x1="36" y1="60" x2="98" y2="60" class="ln"/>
+    <polygon points="106,60 97,53.9 97,66.1" fill="#111"/>
+    <circle cx="29" cy="60" r="6.5" fill="#fff" stroke="#111" stroke-width="2.2"/>
+    <text x="65" y="144" class="lbl">2</text>
+  </g>
+
+  <!-- Problem Fig 3 -->
+  <g transform="translate(330,50)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <polyline points="54,84 82,84 82,62" class="ln"/>
+    <polygon points="82,55 75.9,64 88.1,64" fill="#111"/>
+    <polyline points="54,90 54,28 96,28 96,90 36,90 36,18 108,18 108,102 22,102 22,40" class="ln"/>
+    <polygon points="22,33 15.9,42 28.1,42" fill="#111"/>
+    <text x="65" y="144" class="lbl">3</text>
+  </g>
+
+  <!-- Problem Fig 4 -->
+  <g transform="translate(460,50)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <polyline points="36,90 36,28 106,28 106,102 22,102 22,18 92,18" class="ln"/>
+    <polygon points="99,18 90,11.9 90,24.1" fill="#111"/>
+    <polyline points="36,90 88,90 88,62" class="ln"/>
+    <polygon points="88,55 81.9,64 94.1,64" fill="#111"/>
+    <text x="65" y="144" class="lbl">4</text>
+  </g>
+
+  <text x="26" y="230" class="title">Answer Figures:</text>
+
+  <!-- Answer (a) -->
+  <g transform="translate(26,246)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <polyline points="82,90 82,36 46,36 46,58" class="ln"/>
+    <polygon points="46,65 39.9,56 52.1,56" fill="#111"/>
+    <polyline points="82,90 34,90 34,26 96,26 96,100 22,100 22,16 110,16 110,92" class="ln"/>
+    <polygon points="110,99 103.9,90 116.1,90" fill="#111"/>
+    <text x="65" y="144" class="lbl">(a)</text>
+  </g>
+
+  <!-- Answer (b) - exact 180 deg rotation of Fig 3 -->
+  <g transform="translate(156,246)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <g transform="rotate(180,65,60)">
+      <polyline points="54,84 82,84 82,62" class="ln"/>
+      <polygon points="82,55 75.9,64 88.1,64" fill="#111"/>
+      <polyline points="54,90 54,28 96,28 96,90 36,90 36,18 108,18 108,102 22,102 22,40" class="ln"/>
+      <polygon points="22,33 15.9,42 28.1,42" fill="#111"/>
+    </g>
+    <text x="65" y="144" class="lbl">(b)</text>
+  </g>
+
+  <!-- Answer (c) -->
+  <g transform="translate(286,246)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <polyline points="78,76 48,76 48,54" class="ln"/>
+    <polygon points="48,47 41.9,56 54.1,56" fill="#111"/>
+    <polyline points="78,88 78,28 34,28 34,88 94,88 94,18 22,18 22,102 108,102 108,30" class="ln"/>
+    <polygon points="108,23 101.9,32 114.1,32" fill="#111"/>
+    <text x="65" y="144" class="lbl">(c)</text>
+  </g>
+
+  <!-- Answer (d) -->
+  <g transform="translate(416,246)">
+    <rect x="0" y="0" width="130" height="120" class="box"/>
+    <polyline points="92,36 46,36 46,58" class="ln"/>
+    <polygon points="46,65 39.9,56 52.1,56" fill="#111"/>
+    <polyline points="78,36 78,88 34,88 34,26 94,26 94,100 22,100 22,16 110,16 110,92" class="ln"/>
+    <polygon points="110,99 103.9,90 116.1,90" fill="#111"/>
+    <text x="65" y="144" class="lbl">(d)</text>
+  </g>
+</svg>

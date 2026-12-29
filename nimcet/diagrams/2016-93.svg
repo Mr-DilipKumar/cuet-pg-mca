@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 210" width="340" height="210">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.4"/>
+    </pattern>
+    <clipPath id="clipA">
+      <circle cx="132" cy="105" r="68"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer universe rectangle shaded (a'b' region) -->
+  <rect x="20" y="15" width="300" height="180" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.2"/>
+  <rect x="20" y="15" width="300" height="180" fill="url(#hatch)" opacity="0.55"/>
+
+  <!-- Unshaded circles a and b -->
+  <circle cx="132" cy="105" r="68" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="208" cy="105" r="68" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Shaded intersection ab -->
+  <g clip-path="url(#clipA)">
+    <circle cx="208" cy="105" r="68" fill="#e2e8f0"/>
+    <circle cx="208" cy="105" r="68" fill="url(#hatch)" opacity="0.55"/>
+  </g>
+
+  <!-- Redraw crisp circle borders -->
+  <circle cx="132" cy="105" r="68" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <circle cx="208" cy="105" r="68" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+
+  <!-- Labels -->
+  <text x="100" y="111" font-family="Times New Roman, Georgia, serif" font-size="22" font-style="italic" font-weight="bold" fill="#0f172a">a</text>
+  <text x="228" y="111" font-family="Times New Roman, Georgia, serif" font-size="22" font-style="italic" font-weight="bold" fill="#0f172a">b</text>
+</svg>

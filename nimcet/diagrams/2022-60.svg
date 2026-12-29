@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" font-family="Arial, sans-serif">
+
+  <g stroke="#1e293b" stroke-width="2" fill="none">
+    <!-- Outer 4x2 grid: x=50,140,230,320,410; y=40,120,200 -->
+    <rect x="50" y="40" width="360" height="160"/>
+    <line x1="140" y1="40" x2="140" y2="200"/>
+    <line x1="230" y1="40" x2="230" y2="200"/>
+    <line x1="320" y1="40" x2="320" y2="200"/>
+    <line x1="50" y1="120" x2="410" y2="120"/>
+    <!-- Diamond 1: (140,40)-(50,120)-(140,200)-(230,120) -->
+    <polygon points="140,40 50,120 140,200 230,120"/>
+    <!-- Diamond 2: (230,40)-(140,120)-(230,200)-(320,120) -->
+    <polygon points="230,40 140,120 230,200 320,120"/>
+    <!-- Diamond 3: (320,40)-(230,120)-(320,200)-(410,120) -->
+    <polygon points="320,40 230,120 320,200 410,120"/>
+  </g>
+  <g font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    <text x="50" y="28">A</text><text x="140" y="28">B</text><text x="230" y="28">C</text><text x="320" y="28">D</text><text x="410" y="28">E</text>
+    <text x="50" y="222">J</text><text x="140" y="222">I</text><text x="230" y="222">H</text><text x="320" y="222">G</text><text x="410" y="222">F</text>
+  </g>
+</svg>

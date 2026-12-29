@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360">
+
+  <style>
+    .shape { fill: none; stroke: #1e293b; stroke-width: 2.2; stroke-linejoin: round; }
+    .num { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .legend { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+
+  <!-- Triangle (Urban people): apex (270,32), bottom-left (178,195), bottom-right (362,195) -->
+  <polygon class="shape" points="270,32 178,195 362,195" stroke="#0f172a"/>
+
+  <!-- Square (Hardworking): x=150..302, y=162..302 -->
+  <rect class="shape" x="150" y="162" width="152" height="140" stroke="#0f172a"/>
+
+  <!-- Circle (Educated): cx=326, cy=188, r=68 -->
+  <circle class="shape" cx="326" cy="188" r="68" stroke="#0f172a"/>
+
+  <!-- Slanted Rectangle (Honest): tilted strip from top-left to bottom-right -->
+  <polygon class="shape" points="104,126 438,278 438,336 60,164" stroke="#0f172a"/>
+
+  <!-- Region Numbers (2 to 12) matching exact topology of NIMCET 2011 Q49-51 -->
+  <!-- 5: Triangle only -->
+  <text class="num" x="270" y="74">5</text>
+  <!-- 6: Triangle + Circle only -->
+  <text class="num" x="308" y="146">6</text>
+  <!-- 7: Circle only -->
+  <text class="num" x="366" y="170">7</text>
+  <!-- 4: Triangle + Square + Slanted Rectangle (outside Circle) -->
+  <text class="num" x="206" y="182">4</text>
+  <!-- 3: Triangle + Square (outside Circle & Slanted Rectangle) -->
+  <text class="num" x="247" y="177">3</text>
+  <!-- 2: Triangle + Square + Circle (outside Slanted Rectangle) -->
+  <text class="num" x="282" y="179">2</text>
+  <!-- 9: Square + Circle + Slanted Rectangle (outside Triangle) -->
+  <text class="num" x="286" y="224">9</text>
+  <!-- 8: Circle + Slanted Rectangle (outside Triangle & Square) -->
+  <text class="num" x="326" y="236">8</text>
+  <!-- 11: Square + Slanted Rectangle (outside Triangle & Circle) -->
+  <text class="num" x="252" y="235">11</text>
+  <!-- 12: Square only -->
+  <text class="num" x="176" y="282">12</text>
+  <!-- 10: Slanted Rectangle only -->
+  <text class="num" x="415" y="295">10</text>
+
+  <!-- Subtle Legend -->
+  <text class="legend" x="16" y="346">Circle: Educated  |  Square: Hardworking  |  Triangle: Urban  |  Slanted Rectangle: Honest</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
+
+  <!-- Outer Diamond / Kite: Top (160,25), Bottom (160,235), Left (45,130), Right (275,130) -->
+  <!-- Horizontal diagonal connecting Left (45,130) to Right (275,130) -->
+  <!-- Vertical diagonal connecting Top (160,25) to Bottom (160,235) -->
+  <!-- Two inner points on horizontal diagonal: P1 (102.5,130) and P2 (217.5,130) -->
+  <g stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- Outer diamond -->
+    <polygon points="160,25 275,130 160,235 45,130"/>
+    <!-- Horizontal diagonal -->
+    <line x1="45" y1="130" x2="275" y2="130"/>
+    <!-- Vertical diagonal -->
+    <line x1="160" y1="25" x2="160" y2="235"/>
+    <!-- Inner left diamond rays -->
+    <line x1="160" y1="25" x2="102.5" y2="130"/>
+    <line x1="160" y1="235" x2="102.5" y2="130"/>
+    <!-- Inner right diamond rays -->
+    <line x1="160" y1="25" x2="217.5" y2="130"/>
+    <line x1="160" y1="235" x2="217.5" y2="130"/>
+  </g>
+</svg>

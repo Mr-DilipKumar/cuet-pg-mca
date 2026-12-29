@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root,file),'utf8');
-const context = vm.createContext({subjects:{},tab:'unit'});
+const context = vm.createContext({subjects:{},tab:'unit',nimcet:false});
 for (const file of ['data/questions.js','data/syllabus.js','data/tracker.js','scripts/questions.js']) {
   vm.runInContext(read(file),context,{filename:file});
 }

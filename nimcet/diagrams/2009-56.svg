@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+
+  <g stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linejoin="round">
+    <!-- Inner square (95,95) to (225,225), side=130, radius=65 -->
+    <rect x="95" y="95" width="130" height="130" fill="#f8fafc"/>
+    <!-- Diagonals -->
+    <line x1="95" y1="95" x2="225" y2="225"/>
+    <line x1="225" y1="95" x2="95" y2="225"/>
+    <!-- 4 Outer semicircles (radius 65) -->
+    <!-- Top semicircle -->
+    <path d="M 95 95 A 65 65 0 0 1 225 95" fill="#eff6ff"/>
+    <!-- Right semicircle -->
+    <path d="M 225 95 A 65 65 0 0 1 225 225" fill="#eff6ff"/>
+    <!-- Bottom semicircle -->
+    <path d="M 225 225 A 65 65 0 0 1 95 225" fill="#eff6ff"/>
+    <!-- Left semicircle -->
+    <path d="M 95 225 A 65 65 0 0 1 95 95" fill="#eff6ff"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle" dominant-baseline="central">
+    <!-- Outer semicircle numbers -->
+    <text x="160" y="62">6</text>
+    <text x="258" y="160">9</text>
+    <text x="160" y="258">9</text>
+    <text x="62" y="160">3</text>
+    <!-- Inner triangle numbers -->
+    <text x="160" y="122">7</text>
+    <text x="122" y="160">5</text>
+    <text x="160" y="198">7</text>
+    <text x="198" y="160" fill="#dc2626">?</text>
+  </g>
+</svg>

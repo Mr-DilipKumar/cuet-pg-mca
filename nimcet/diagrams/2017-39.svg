@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220" font-family="Arial, sans-serif">
+
+  <!-- Isosceles triangle -->
+  <polygon points="140,35 55,185 225,185" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Angle arc at apex -->
+  <path d="M 125,61 A 30,30 0 0,0 155,61" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="140" y="82" text-anchor="middle" font-size="16" font-style="italic" fill="#1d4ed8">θ</text>
+  <!-- Edge length labels -->
+  <text x="84" y="112" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">3</text>
+  <text x="196" y="112" text-anchor="start" font-size="16" font-weight="bold" fill="#0f172a">3</text>
+</svg>

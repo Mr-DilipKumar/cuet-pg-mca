@@ -13,6 +13,11 @@ http.createServer((req, res) => {
     return;
   }
   resource = resource.replace(/^\/courses\/mca-entrance-exam\/CUET-PG(?=\/|$)/i, '') || '/';
+  resource = resource.replace(/^\/courses\/mca-entrance-exam\/nimcet(?=\/|$)/i, '/nimcet');
+  if (resource === '/nimcet') {
+    res.writeHead(302, {Location:'/nimcet/'}).end();
+    return;
+  }
   if (resource.endsWith('/')) resource += 'index.html';
   const file = path.resolve(__dirname, '.' + resource);
   const type = types[path.extname(file).slice(1)];
@@ -25,4 +30,4 @@ http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type':type, 'X-Content-Type-Options':'nosniff'});
     res.end(content);
   });
-}).listen(port, '127.0.0.1', () => console.log('CUET-PG portal at http://127.0.0.1:' + port));
+}).listen(port, '127.0.0.1', () => console.log('CUET-PG and NIMCET portal at http://127.0.0.1:' + port));

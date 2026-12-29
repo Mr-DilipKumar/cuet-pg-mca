@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" width="300" height="250" style="background:#ffffff;font-family:Arial,sans-serif">
+  <g stroke="#111" stroke-width="1.8" fill="none">
+    <rect x="80" y="60" width="180" height="160"/>
+    <line x1="125" y1="60" x2="125" y2="220"/>
+    <line x1="170" y1="60" x2="170" y2="220"/>
+    <line x1="215" y1="60" x2="215" y2="220"/>
+    <line x1="80" y1="100" x2="260" y2="100"/>
+    <line x1="80" y1="140" x2="260" y2="140"/>
+    <line x1="80" y1="180" x2="260" y2="180"/>
+    <line x1="40" y1="25" x2="80" y2="60"/>
+  </g>
+  <g font-size="14" font-weight="bold" fill="#111" text-anchor="middle">
+    <text x="72" y="32">ab</text>
+    <text x="48" y="55">cd</text>
+    <text x="102.5" y="50">00</text>
+    <text x="147.5" y="50">01</text>
+    <text x="192.5" y="50">11</text>
+    <text x="237.5" y="50">10</text>
+    <text x="60" y="85">00</text>
+    <text x="60" y="125">01</text>
+    <text x="60" y="165">11</text>
+    <text x="60" y="205">10</text>
+  </g>
+  <g font-size="16" font-weight="bold" fill="#111" text-anchor="middle">
+    <!-- Row 00: 1, X, X, 1 -->
+    <text x="102.5" y="86">1</text><text x="147.5" y="86">X</text><text x="192.5" y="86">X</text><text x="237.5" y="86">1</text>
+    <!-- Row 01: X, _, _, 1 -->
+    <text x="102.5" y="126">X</text><text x="237.5" y="126">1</text>
+    <!-- Row 10: 1, _, _, X -->
+    <text x="102.5" y="206">1</text><text x="237.5" y="206">X</text>
+  </g>
+</svg>

@@ -14,6 +14,7 @@ function memberPage() {
 }
 function pick(list, count) {
   const shuffled = [...list];
+  count=Math.min(count,shuffled.length);
   for(let i=0; i<count; i++) {
     const j=i+Math.floor(Math.random()*(shuffled.length-i));
     [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
@@ -26,6 +27,7 @@ function createTest(mode) {
   return mode==='full'?[...sample('math',20),...sample('cs',35),...sample('reasoning',20)]:sample(mode,25);
 }
 function previewTest(mode) {
+  if(nimcet)return previewNimcet(mode);
   const list=createTest(mode);
   const title=presets[mode] || 'CUET-PG '+mode+' Paper';
   const minutes=list.length*1.2;
@@ -57,7 +59,7 @@ function dashboard() {
       <td><button class="small-btn" data-review="${i}">View analysis</button></td></tr>`;
   }).join('');
   main.innerHTML = `${ongoing?`<div class="panel spread resume"><b>In progress · ${esc(ongoing.title)}</b><button class="btn primary" id="resume">Resume test →</button></div>`:''}
-    <section class="mock-intro">
+    ${nimcet?nimcetMocks():`<section class="mock-intro">
       <div class="blue">Official NTA SCQP09 Pattern • Free Practice</div>
       <h1>Full-Length CUET-PG MCA CBT Mock (75 Qs • 300 Marks)</h1>
       <p>20 Mathematics + 35 Computer Science &amp; IT + 20 Reasoning &amp; Aptitude • 90 Minutes • +4 / -1 • Free Switching • Bilingual EN/HI.</p>
@@ -71,7 +73,7 @@ function dashboard() {
         return `<div><div class="spread"><b>CUET-PG ${y} Paper</b><span class="blue">${n} Qs</span></div>
         <p>${n*4} Marks • ${n*1.2} Mins • +4 / -1 • EN/HI</p><button data-test="${y}" class="btn">Start ${y} CBT →</button></div>`;
       }).join('')}</div>
-    </section>
+    </section>`}
     <section class="analytics panel">
       <div class="row spread"><h2>Performance Analytics &amp; Progress Graphs</h2><span class="badge amber">Saved in this browser</span></div>
       <p>Track accuracy, scores, and performance by subject across your practice tests.</p>
@@ -111,17 +113,20 @@ function runTest(state) {
   const list=state.ids.map(id=>questions.get(id));
   const {answers,flagged,visited}=state;
   let fontSize=16, timer, over=false;
+  const elapsed=()=>Math.floor((Date.now()-state.start)/1000);
+  let section={first:0,end:list.length,until:state.duration};
+  const allowed=i=>i>=section.first&&i<section.end;
   main.innerHTML=`<section class="exam">
     <div class="exam-head spread">
-      <h2>CUET-PG SCQP09 CBT</h2>
+      <h2>${nimcet?'NIMCET CBT':'CUET-PG SCQP09 CBT'}</h2>
       <div class="row">
-        <label>View in &nbsp;<select id="language"><option value="en">English</option><option value="hi">हिंदी</option></select></label>
+        <label ${nimcet?'hidden':''}>View in &nbsp;<select id="language"><option value="en">English</option><option value="hi">हिंदी</option></select></label>
         <button class="small-btn" id="smaller">A−</button><button class="small-btn" id="larger">A+</button>
         <button class="small-btn" id="open-palette">Palette ▸</button>
       </div>
       <div class="row"><strong id="time"></strong><button class="btn" id="exit">Exit</button><button class="btn primary" id="submit">Submit Exam</button></div>
     </div>
-    <p class="rule">In case of any discrepancy or ambiguity in the Hindi translation, the English version prevails.</p>
+    <p class="rule">${nimcet?'Skipped questions score zero. Answers marked for review count.':'In case of any discrepancy or ambiguity in the Hindi translation, the English version prevails.'}</p>
     <div class="exam-grid">
       <div class="panel exam-question">
         <div id="active"></div>
@@ -142,18 +147,18 @@ function runTest(state) {
     $('#counts').innerHTML=`<span>Answered ${s.right+s.wrong}</span><span>Unanswered ${s.skipped}</span><span>For review ${flagged.length}</span>`;
     $('#numbers').innerHTML=list.map((q,i)=>{
       const status=Number.isInteger(answers[q.id])?'answered':visited.includes(i)?'visited':'';
-      return `<button data-num="${i}" class="${status} ${flagged.includes(i)?'flagged':''}" aria-current="${state.index===i}">${i+1}</button>`;
+      return `<button data-num="${i}" ${allowed(i)?'':'disabled'} class="${status} ${flagged.includes(i)?'flagged':''}" aria-current="${state.index===i}">${i+1}</button>`;
     }).join('');
   }
   function display(index) {
-    if(index<0||index>=list.length)return;
+    if(!allowed(index))return;
     state.index=index;
     if(!visited.includes(index)) visited.push(index);
     const q=list[index];
-    active.innerHTML=`<div class="spread"><b>Question ${index+1} of ${list.length}</b><span class="badge">${esc(subjects[q.subject])} · +4 / −1</span></div>
+    active.innerHTML=`<div class="spread"><b>Question ${index+1} of ${list.length}</b><span class="badge">${esc(subjects[q.subject])} · ${markLabel(q)}</span></div>
       ${promptText(q,state.lang)}${choices(q,state.lang,answers[q.id])}`;
-    $('#back').disabled=!index;
-    $('#next').textContent=index===list.length-1?'Save & Submit':'Save & Next »';
+    $('#back').disabled=index===section.first;
+    $('#next').textContent=index===list.length-1?'Save & Submit':index===section.end-1?'Review section ↺':'Save & Next »';
     $('#flag').textContent=flagged.includes(index)?'Unmark & Next':'Mark for Review & Next';
     palette.classList.remove('open');
     refresh();
@@ -174,11 +179,12 @@ function runTest(state) {
   $('#close-palette').onclick=()=>palette.classList.remove('open');
   $('#clear').onclick=()=>{delete answers[list[state.index].id];display(state.index);};
   $('#back').onclick=()=>display(state.index-1);
-  $('#next').onclick=()=>state.index===list.length-1?confirmEnd(false):display(state.index+1);
+  const advance=()=>display(state.index+1===section.end?section.first:state.index+1);
+  $('#next').onclick=()=>state.index===list.length-1?confirmEnd(false):advance();
   $('#flag').onclick=()=>{
     const i=flagged.indexOf(state.index);
     if(i>=0) flagged.splice(i,1); else flagged.push(state.index);
-    display(Math.min(state.index+1,list.length-1));
+    if(state.index===list.length-1)display(state.index);else advance();
   };
   function confirmEnd(exit) {
     const s=score(list,answers);
@@ -200,11 +206,17 @@ function runTest(state) {
   $('#exit').onclick=()=>confirmEnd(true);
   $('#submit').onclick=()=>confirmEnd(false);
   function tick() {
-    const left=state.duration-Math.floor((Date.now()-state.start)/1000);
-    if(left<=0) {finish();return;}
-    $('#time').textContent=clockText(left);
+    const seconds=elapsed();
+    if(seconds>=state.duration) {finish();return;}
+    if(state.sections&&(!section.name||seconds>=section.until)){
+      section=state.sections.find(s=>seconds<s.until);
+      $('dialog')?.close();
+      $('.rule').textContent=section.name+' · Questions '+(section.first+1)+'–'+section.end+' · Section time remaining';
+      display(allowed(state.index)?state.index:section.first);
+    }
+    $('#time').textContent=clockText(section.until-seconds);
   }
-  display(state.index);
+  if(!state.sections)display(state.index);
   timer=setInterval(tick,500);
   tick();
 }
@@ -225,8 +237,9 @@ function analysis(a) {
   </section>
   <div class="panel spread row"><h2>Question-by-Question Review</h2>
     <div id="review-chips" class="chips">${chips({All:'All',Wrong:'Wrong',Skipped:'Skipped',Correct:'Correct'},'All','show')}</div>
-    <select aria-label="Review language" id="review-lang"><option value="both">Bilingual</option><option value="en">English</option><option value="hi">हिंदी</option></select></div>
+    <select aria-label="Review language" id="review-lang">${Object.entries(languages).map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select></div>
   <div id="review"></div>`;
+  if(nimcet)$('#review-lang').value='en';
   let show='All';
   function render() {
     const lang=$('#review-lang').value;
@@ -251,5 +264,5 @@ function analysis(a) {
 }
 
 if(tab==='books') bookStudio();
-else if(tab==='mock') dashboard();
+else if(tab==='mock'||nimcet) dashboard();
 else memberPage();

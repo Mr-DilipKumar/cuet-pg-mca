@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 120" width="580" height="120" style="background:#ffffff;font-family:Arial,sans-serif">
+  <circle cx="60" cy="60" r="46" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+  <line x1="14" y1="60" x2="106" y2="60" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="60" y1="14" x2="60" y2="106" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="43" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">8</text>
+  <text x="77" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">7</text>
+  <text x="43" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">10</text>
+  <text x="77" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">10</text>
+  <circle cx="175" cy="60" r="46" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+  <line x1="129" y1="60" x2="221" y2="60" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="175" y1="14" x2="175" y2="106" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="158" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">12</text>
+  <text x="192" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">12</text>
+  <text x="158" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">9</text>
+  <text x="192" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">21</text>
+  <circle cx="290" cy="60" r="46" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+  <line x1="244" y1="60" x2="336" y2="60" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="290" y1="14" x2="290" y2="106" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="273" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">4</text>
+  <text x="307" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">1</text>
+  <text x="273" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">8</text>
+  <text x="307" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">4</text>
+  <circle cx="405" cy="60" r="46" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+  <line x1="359" y1="60" x2="451" y2="60" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="405" y1="14" x2="405" y2="106" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="388" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">2</text>
+  <text x="422" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">4</text>
+  <text x="388" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">1</text>
+  <text x="422" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">7</text>
+  <circle cx="520" cy="60" r="46" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+  <line x1="474" y1="60" x2="566" y2="60" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="520" y1="14" x2="520" y2="106" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="503" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">6</text>
+  <text x="537" y="46" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">3</text>
+  <text x="503" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">9</text>
+  <text x="537" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">?</text>
+</svg>

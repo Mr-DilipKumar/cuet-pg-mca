@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 320" width="460" height="320" style="background:#ffffff;font-family:Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+  </defs>
+  <!-- 3x3 Matrix -->
+  <g stroke="#111" stroke-width="1.8" fill="none">
+    <rect x="90" y="15" width="270" height="165"/>
+    <line x1="180" y1="15" x2="180" y2="180"/>
+    <line x1="270" y1="15" x2="270" y2="180"/>
+    <line x1="90" y1="70" x2="360" y2="70"/>
+    <line x1="90" y1="125" x2="360" y2="125"/>
+  </g>
+  <!-- Row 1: (up,up), (down,down), (down,up) -->
+  <g stroke="#111" stroke-width="2" marker-end="url(#arr)">
+    <line x1="122" y1="58" x2="122" y2="27"/><line x1="148" y1="58" x2="148" y2="27"/>
+    <line x1="212" y1="27" x2="212" y2="58"/><line x1="238" y1="27" x2="238" y2="58"/>
+    <line x1="302" y1="27" x2="302" y2="58"/><line x1="328" y1="58" x2="328" y2="27"/>
+    <!-- Row 2: (up,right), (up,left), (down,right) -->
+    <line x1="118" y1="113" x2="118" y2="82"/><line x1="128" y1="98" x2="162" y2="98"/>
+    <line x1="212" y1="113" x2="212" y2="82"/><line x1="254" y1="98" x2="220" y2="98"/>
+    <line x1="298" y1="82" x2="298" y2="113"/><line x1="308" y1="98" x2="342" y2="98"/>
+    <!-- Row 3: (up,down), [?], (down,down) -->
+    <line x1="122" y1="168" x2="122" y2="137"/><line x1="148" y1="137" x2="148" y2="168"/>
+    <line x1="302" y1="137" x2="302" y2="168"/><line x1="328" y1="137" x2="328" y2="168"/>
+  </g>
+  <text x="225" y="160" text-anchor="middle" font-size="24" font-weight="bold" fill="#d32f2f">?</text>
+
+  <!-- Options (a), (b), (c), (d) -->
+  <g stroke="#111" stroke-width="1.6" fill="none">
+    <rect x="28" y="220" width="84" height="52"/>
+    <rect x="136" y="220" width="84" height="52"/>
+    <rect x="244" y="220" width="84" height="52"/>
+    <rect x="352" y="220" width="84" height="52"/>
+  </g>
+  <g stroke="#111" stroke-width="2" marker-end="url(#arr)">
+    <!-- (a) up, right -->
+    <line x1="54" y1="262" x2="54" y2="230"/><line x1="64" y1="246" x2="98" y2="246"/>
+    <!-- (b) up, down -->
+    <line x1="166" y1="262" x2="166" y2="230"/><line x1="190" y1="230" x2="190" y2="262"/>
+    <!-- (c) up, down (wait: page 6 shows (b) up,down and (c) up,down? Wait: check carefully! (b) is up,down; (c) is up,down -> actually in page 6: (b) is up,down; (c) is up,down? Let's check: (b) left=up, right=down; (c) left=up, right=down? No: (b) left=up, right=down; (c) left=up, right=down -> wait (c) left=up, right=down; (d) left=down, right=up) -->
+    <line x1="274" y1="262" x2="274" y2="230"/><line x1="298" y1="262" x2="298" y2="230"/>
+    <!-- (d) down, up -->
+    <line x1="382" y1="230" x2="382" y2="262"/><line x1="406" y1="262" x2="406" y2="230"/>
+  </g>
+  <g font-size="14" font-weight="bold" fill="#111" text-anchor="middle">
+    <text x="70" y="294">(a)</text>
+    <text x="178" y="294">(b)</text>
+    <text x="286" y="294">(c)</text>
+    <text x="394" y="294">(d)</text>
+  </g>
+</svg>

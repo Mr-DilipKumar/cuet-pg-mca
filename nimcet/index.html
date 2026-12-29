@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NIMCET MCA Entrance 2027 | NIMCET • Future Iqra</title>
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../styles/common.css">
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../styles/home.css">
+  <link rel="stylesheet" href="nimcet.css">
+  <script defer src="../scripts/common.js"></script>
+  <script defer src="../assets/katex/katex.min.js"></script>
+  <script defer src="data/topics.js"></script>
+  <script defer src="data/flashcards.js"></script>
+  <script defer src="../assets/html2canvas.min.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body data-exam="nimcet" data-page="home">
+  <header id="header"></header>
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><i data-icon="cap"></i>MCA Entrance • 2027 Edition</div>
+        <h1><span>NIMCET</span> MCA<br>Entrance</h1>
+        <p class="subtitle">Prepare for NIMCET with 2,400 solved questions from 2007–2026, timed mock tests, a 2027 study tracker, and printable formula books.</p>
+        <div class="marks"><span><i data-icon="math"></i>Math: 70 min</span><span><i data-icon="reasoning"></i>Reasoning: 30 min</span><span><i data-icon="cs"></i>CA + English: 20 min</span></div>
+        <div class="actions">
+          <a class="btn primary" href="cbt.html?tab=mock"><i data-icon="bolt"></i>Take Mock Test</a>
+          <a class="btn" href="pyqs.html"><i data-icon="english"></i>Solve PYQs</a>
+          <a class="btn" href="syllabus.html"><i data-icon="book"></i>Syllabus</a>
+          <a class="btn" href="cbt.html?tab=books"><i data-icon="book"></i>Formula &amp; PDF Book</a>
+        </div>
+      </div>
+      <aside class="pattern" aria-label="NIMCET exam pattern">
+        <div class="spread"><span class="stamp">Exam Blueprint</span><strong>NIMCET</strong></div>
+        <div class="numbers"><div><strong>120</strong>Questions</div><div><strong>1000</strong>Marks</div><div><strong>2h</strong>Duration</div></div>
+        <div class="breakdown" id="breakdown"></div>
+        <a class="paper-link" href="#strategy">View 700+ strategy →</a>
+      </aside>
+    </section>
+    <section class="block">
+      <div class="heading"><div class="eyebrow">Subjects</div><h2>What's in <span>NIMCET?</span></h2>
+        <p>1,000 total marks divided across 4 weighted sections with negative marking.</p></div>
+      <div class="subjects four" id="subjects"></div>
+    </section>
+    <section class="block">
+      <div class="heading"><div class="eyebrow">Quick access</div><h2>Jump Right <span>Into Prep</span></h2></div>
+      <div class="three shortcuts" id="quick"></div>
+    </section>
+    <section class="block">
+      <div class="heading"><div class="eyebrow">High-yield 80/20</div><h2>What to <span>Focus On</span></h2>
+        <p>Six priority topics ranked by the course using past papers and difficulty.</p></div>
+      <div class="panel"><div class="spread row"><b>Past papers from 2007–2026</b><a class="btn" href="topics.html">View all 204 topics →</a></div><div class="three targets" id="priority"></div></div>
+    </section>
+    <section class="block" id="strategy">
+      <div class="heading"><div class="eyebrow">Score strategy</div><h2>Score <span>700+</span> in NIMCET</h2>
+        <p>Try a target score and adjust the number of correct answers in each subject.</p></div>
+      <div class="panel plans">
+        <article><span class="badge">Computer Awareness</span><h3>Aim for 108–120 marks</h3><p>Review data representation, digital logic, operating systems and networking. Leave time for English in the shared 20 minutes.</p></article>
+        <article><span class="badge">Mathematics</span><h3>Build towards 360 marks</h3><p>Each correct answer earns 12 marks. Practise coordinate geometry, probability, matrices, trigonometry and integration.</p></article>
+        <article><span class="badge">Reasoning</span><h3>Target 192 marks</h3><p>Time yourself on series, codes, family relationships and puzzles. Aim for 32 correct answers.</p></article>
+        <article><span class="badge">English</span><h3>Protect your final 28 marks</h3><p>Seven correct answers earn 28 marks. Use the last few minutes to check grammar, vocabulary and comprehension.</p></article>
+      </div>
+      <div class="panel simulator">
+        <div class="spread row"><h3>Interactive NIMCET score simulator</h3>
+        <div class="chips"><button class="chip" data-preset="700">700+ target</button><button class="chip" data-preset="600">600+ target</button><button class="chip" data-preset="500">500+ target</button></div></div>
+        <div class="sim-body"><div id="sliders"></div>
+          <div class="result"><output id="projected" aria-live="polite"></output><div id="contribution"></div><p>Marks out of 1,000</p><small>Unanswered questions score zero. This estimate assumes no wrong answers.</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="flashcards">
+      <div class="heading"><div class="eyebrow">Active recall • 48 formulas</div><h2>Rapid Formula <span>Flashcards</span></h2><p>Choose a subject and flip each card to see the shortcut.</p></div>
+      <div class="chips" id="card-filter"></div><button id="flash" aria-label="Flip formula card"></button>
+      <div class="row flash-actions">
+        <button class="btn" id="prev">← Prev</button><button class="btn" id="shuffle">Shuffle</button>
+        <span id="position"></span><button class="btn" id="download">Download PNG</button><button class="btn" id="share">Share</button>
+        <button class="btn primary" id="next">Next →</button>
+      </div>
+    </section>
+    <section class="panel block row spread"><div><h3>Future Iqra NIMCET community</h3><p>Discuss past questions and exam updates with other aspirants.</p></div><a class="btn primary" href="https://t.me/futureiqra_nimcet" target="_blank" rel="noopener">Join Telegram community ↗</a></section>
+    <section class="block faq">
+      <div class="heading"><div class="eyebrow">FAQ</div><h2>Frequently asked <span>questions</span></h2></div>
+      <details><summary>How do I practise just the revised syllabus?</summary>
+        <p>Open <a class="more" href="pyqs.html?year=all">all papers</a> and choose Current syllabus. That includes 2,279 questions. The remaining 121 have a Legacy label.</p></details>
+      <details><summary>Why do some papers have a different total?</summary>
+        <p>Mixed mocks use 50 maths, 40 reasoning, 20 computer and 10 English questions for 1,000 marks. Older papers keep their original subject counts. Each question uses the current weight of its original exam section.</p></details>
+      <details><summary>Can I see a solution in Hinglish?</summary>
+        <p>Choose Hinglish in practice or test review, then open the solution. The questions and answer choices stay in English.</p></details>
+      <details><summary>Where is my progress saved?</summary>
+        <p>This browser saves your practice answers, study checklist, bookmarks and mock history separately for CUET-PG and NIMCET. Clearing site data removes them. Switching exams leaves them in place.</p></details>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <noscript>Enable JavaScript to study and practise questions.</noscript>
+</body>
+</html>

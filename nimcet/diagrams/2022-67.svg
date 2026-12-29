@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" font-family="Arial, sans-serif">
+
+  <g stroke="#1e293b" stroke-width="2" fill="none">
+    <!-- (a) One big circle containing two disjoint small circles -->
+    <circle cx="110" cy="65" r="42"/>
+    <circle cx="93" cy="65" r="14"/>
+    <circle cx="127" cy="65" r="14"/>
+    <!-- (b) Chain of 3 overlapping circles -->
+    <circle cx="345" cy="65" r="26"/>
+    <circle cx="380" cy="65" r="26"/>
+    <circle cx="415" cy="65" r="26"/>
+    <!-- (c) One big circle containing two overlapping circles -->
+    <circle cx="110" cy="165" r="42"/>
+    <circle cx="98" cy="165" r="18"/>
+    <circle cx="122" cy="165" r="18"/>
+    <!-- (d) Two overlapping circles + one separate circle -->
+    <circle cx="345" cy="165" r="24"/>
+    <circle cx="375" cy="165" r="24"/>
+    <circle cx="430" cy="165" r="24"/>
+  </g>
+  <g font-size="15" font-weight="bold" fill="#0f172a">
+    <text x="35" y="70">(a)</text>
+    <text x="285" y="70">(b)</text>
+    <text x="35" y="170">(c)</text>
+    <text x="285" y="170">(d)</text>
+  </g>
+</svg>

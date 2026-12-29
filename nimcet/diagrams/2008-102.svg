@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="460" height="220">
+
+  <g stroke="#111827" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Input terminals -->
+    <circle cx="35" cy="40" r="3.5" fill="#ffffff"/>
+    <circle cx="35" cy="180" r="3.5" fill="#ffffff"/>
+    <!-- Input wires -->
+    <line x1="38.5" y1="40" x2="180" y2="40"/>
+    <line x1="38.5" y1="180" x2="180" y2="180"/>
+    <!-- Tap to Gate 1 (left NOR) -->
+    <circle cx="65" cy="40" r="2.5" fill="#111827"/>
+    <polyline points="65,40 65,98 92,98"/>
+    <circle cx="65" cy="180" r="2.5" fill="#111827"/>
+    <polyline points="65,180 65,122 92,122"/>
+    <!-- Gate 1: Left NOR -->
+    <path d="M 88,88 Q 100,110 88,132 L 112,132 Q 134,132 146,110 Q 134,88 112,88 Z" fill="#ffffff"/>
+    <circle cx="151" cy="110" r="4.5" fill="#ffffff"/>
+    <!-- Split from Gate 1 to Gate 2 (top) and Gate 3 (bottom) -->
+    <line x1="155.5" y1="110" x2="168" y2="110"/>
+    <circle cx="168" cy="110" r="2.5" fill="#111827"/>
+    <polyline points="168,110 168,62 183,62"/>
+    <polyline points="168,110 168,158 183,158"/>
+    <!-- Gate 2: Top NOR -->
+    <path d="M 178,28 Q 190,50 178,72 L 202,72 Q 224,72 236,50 Q 224,28 202,28 Z" fill="#ffffff"/>
+    <circle cx="241" cy="50" r="4.5" fill="#ffffff"/>
+    <!-- Gate 3: Bottom NOR -->
+    <path d="M 178,148 Q 190,170 178,192 L 202,192 Q 224,192 236,170 Q 224,148 202,148 Z" fill="#ffffff"/>
+    <circle cx="241" cy="170" r="4.5" fill="#ffffff"/>
+    <!-- Wires from Gate 2 & 3 to Gate 4 (right NOR) -->
+    <polyline points="245.5,50 272,50 272,98 292,98"/>
+    <polyline points="245.5,170 272,170 272,122 292,122"/>
+    <!-- Gate 4: Right NOR -->
+    <path d="M 288,88 Q 300,110 288,132 L 312,132 Q 334,132 346,110 Q 334,88 312,88 Z" fill="#ffffff"/>
+    <circle cx="351" cy="110" r="4.5" fill="#ffffff"/>
+    <!-- Output arrow -->
+    <line x1="355.5" y1="110" x2="395" y2="110"/>
+    <polyline points="388,105 395,110 388,115"/>
+  </g>
+  <g font-family="Times New Roman, serif" font-style="italic" font-size="18" fill="#111827">
+    <text x="16" y="46">x</text>
+    <text x="16" y="186">y</text>
+    <text x="403" y="116">f(x, y)</text>
+  </g>
+</svg>

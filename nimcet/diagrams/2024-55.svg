@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240" width="540" height="240" font-family="Arial, sans-serif">
+
+  <!-- Circle: People who live in joint family -->
+  <circle cx="135" cy="140" r="70" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <!-- Triangle: School teachers -->
+  <polygon points="215,30 115,215 315,215" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <!-- Rectangle: Married people -->
+  <rect x="155" y="105" width="105" height="58" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <!-- Region Labels -->
+  <text x="95" y="145" font-size="16" font-weight="bold" fill="#0f172a">T</text>
+  <text x="150" y="190" font-size="16" font-weight="bold" fill="#0f172a">S</text>
+  <text x="176" y="140" font-size="16" font-weight="bold" fill="#0f172a">Q</text>
+  <text x="225" y="140" font-size="16" font-weight="bold" fill="#dc2626">R</text>
+  <text x="208" y="82" font-size="16" font-weight="bold" fill="#0f172a">U</text>
+  <text x="242" y="195" font-size="16" font-weight="bold" fill="#0f172a">P</text>
+  <!-- Legend -->
+  <rect x="345" y="45" width="28" height="16" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="382" y="58" font-size="13" fill="#1e293b">&#x2192; Married people</text>
+  <circle cx="359" cy="100" r="10" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="382" y="105" font-size="13" fill="#1e293b">&#x2192; Joint family</text>
+  <polygon points="359,136 347,156 371,156" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="382" y="152" font-size="13" fill="#1e293b">&#x2192; School teachers</text>
+</svg>

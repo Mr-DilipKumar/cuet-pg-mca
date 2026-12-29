@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170">
+
+  <style>
+    .wire { stroke: #1e293b; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .gate { stroke: #1e293b; stroke-width: 2.4; fill: #f8fafc; stroke-linejoin: round; }
+    .label { font-family: "Times New Roman", Georgia, serif; font-size: 18px; font-style: italic; font-weight: bold; fill: #0f172a; }
+    .sub { font-size: 12px; font-style: normal; }
+    .caption { font-family: Arial, sans-serif; font-size: 11px; fill: #475569; }
+  </style>
+
+  <!-- Input labels -->
+  <text x="26" y="47" class="label">f<tspan dy="4" class="sub">1</tspan></text>
+  <text x="26" y="91" class="label">f<tspan dy="4" class="sub">2</tspan></text>
+  <text x="26" y="137" class="label">f<tspan dy="4" class="sub">3</tspan></text>
+
+  <!-- Input wires to AND gate -->
+  <line x1="50" y1="42" x2="110" y2="42" class="wire"/>
+  <line x1="50" y1="86" x2="110" y2="86" class="wire"/>
+
+  <!-- AND Gate -->
+  <path d="M 110 26 L 152 26 A 38 38 0 0 1 152 102 L 110 102 Z" class="gate"/>
+  <text x="130" y="69" class="caption" font-weight="bold">AND</text>
+
+  <!-- Wire from AND gate to OR gate (upper input) -->
+  <polyline points="190,64 218,64 218,76 254,76" class="wire"/>
+
+  <!-- Wire from f3 to OR gate (lower input) -->
+  <polyline points="50,132 218,132 218,116 254,116" class="wire"/>
+
+  <!-- OR Gate -->
+  <path d="M 244 58 Q 266 96 244 134 L 278 134 Q 318 134 334 96 Q 318 58 278 58 Z" class="gate"/>
+  <text x="275" y="100" class="caption" font-weight="bold">OR</text>
+
+  <!-- Output wire and label -->
+  <line x1="334" y1="96" x2="378" y2="96" class="wire"/>
+  <text x="386" y="102" class="label">f</text>
+</svg>

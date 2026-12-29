@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 260" width="540" height="260" font-family="Arial, sans-serif">
+
+  <!-- Circle: Employed -->
+  <circle cx="170" cy="145" r="78" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+  <!-- Rotated Square (Diamond): Social worker -->
+  <polygon points="105,60 205,150 115,245 20,155" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Triangle: Illiterate -->
+  <polygon points="155,22 72,188 218,188" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Rectangle: Truthful -->
+  <rect x="115" y="68" width="110" height="58" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <!-- Region Numbers -->
+  <text x="150" y="58" font-size="15" font-weight="bold" fill="#0f172a">5</text>
+  <text x="103" y="102" font-size="15" font-weight="bold" fill="#0f172a">6</text>
+  <text x="148" y="102" font-size="15" font-weight="bold" fill="#0f172a">1</text>
+  <text x="192" y="102" font-size="15" font-weight="bold" fill="#0f172a">2</text>
+  <text x="102" y="148" font-size="15" font-weight="bold" fill="#0f172a">9</text>
+  <text x="152" y="146" font-size="15" font-weight="bold" fill="#0f172a">0</text>
+  <text x="212" y="150" font-size="16" font-weight="bold" fill="#dc2626">8</text>
+  <text x="145" y="178" font-size="15" font-weight="bold" fill="#0f172a">4</text>
+  <text x="58" y="182" font-size="15" font-weight="bold" fill="#0f172a">10</text>
+  <text x="110" y="232" font-size="15" font-weight="bold" fill="#0f172a">11</text>
+  <!-- Legend -->
+  <circle cx="330" cy="58" r="10" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="352" y="63" font-size="13" fill="#1e293b">Circle = Employed</text>
+  <polygon points="330,90 342,102 330,114 318,102" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="352" y="107" font-size="13" fill="#1e293b">Square = Social worker</text>
+  <polygon points="330,136 318,156 342,156" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="352" y="152" font-size="13" fill="#1e293b">Triangle = Illiterate</text>
+  <rect x="316" y="180" width="28" height="16" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="352" y="193" font-size="13" fill="#1e293b">Rectangle = Truthful</text>
+</svg>
