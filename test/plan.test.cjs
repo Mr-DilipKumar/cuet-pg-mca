@@ -12,7 +12,7 @@ const {days,units,questions,planPractice} = vm.runInContext(
   '({days:CUET_PLAN,units,questions,planPractice})',context);
 const lessons = days.filter(d=>d.syllabus);
 const subjectOf = d=>units[d.syllabus[0]-1].subject;
-const paper = year=>[...questions.values()].filter(q=>q.year===year).map(q=>q.id);
+const paper = year=>[...questions.values()].filter(q=>!q.paper&&q.year===year).map(q=>q.id);
 
 test('the 30-day plan covers all 106 syllabus units once in 24 subject lessons',()=>{
   assert.deepEqual(Array.from(days,d=>d.day),Array.from({length:30},(_,i)=>i+1));

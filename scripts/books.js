@@ -91,7 +91,7 @@ function bookStudio() {
     if (+value('from')>+value('to')) $('#to').value=value('from');
     let items=QUESTIONS.filter(q=>q.year>=+value('from')&&q.year<=+value('to')&&(value('scope')==='all'||q.subject!=='other'));
     for(const [key,label] of [['subject','Subjects'],['chapter','Chapters'],['topic','Topics']]) items=refine(items,key,label);
-    items.sort((a,b)=>b.year-a.year||a.n-b.n);
+    items.sort((a,b)=>b.year-a.year||paperId(b).localeCompare(paperId(a))||a.n-b.n);
     if(checked('merge')) {
       const unique=new Map();
       for(const q of items) {
@@ -125,7 +125,7 @@ function bookStudio() {
   };
   function printQuestion(q,n) {
     const lang=value('lang');
-    const tag=checked('tags')?`[${(q.years||[q.year]).join(', ')}] ${esc(q.topic)}`:'';
+    const tag=checked('tags')?`[${(q.years||[q.paper?paperInfo(q.paper).short:q.year]).join(', ')}] ${esc(q.topic)}`:'';
     const options=q.options.map((o,i)=>`<div><b>${letters[i]}.</b> ${translate(o,lang)}</div>`).join('');
     const compact=mode==='guide';
     return `<article><b>${n}. ${tag}</b>

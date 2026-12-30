@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 232" role="img" aria-label="Five-frame figure series containing square, X, and italic C moving inside a box, followed by four numbered option boxes">
+  <rect width="460" height="232" fill="#ffffff"/>
+  <g fill="none" stroke="#1e293b" stroke-width="1.3">
+    <!-- Top 5 series boxes: 74x64, x=18, y=14, gap 12 -->
+    <rect x="18" y="14" width="74" height="64"/>
+    <rect x="104" y="14" width="74" height="64"/>
+    <rect x="190" y="14" width="74" height="64"/>
+    <rect x="276" y="14" width="74" height="64"/>
+    <rect x="362" y="14" width="74" height="64"/>
+
+    <!-- Frame 1: □ TL, X TR, C mid-left -->
+    <rect x="24" y="20" width="12" height="12"/>
+    <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+      <text x="79" y="32">X</text>
+      <text x="41" y="52" font-style="italic">C</text>
+    </g>
+
+    <!-- Frame 2: □ TL, X center, C BL -->
+    <rect x="110" y="20" width="12" height="12"/>
+    <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+      <text x="141" y="51">X</text>
+      <text x="116" y="72" font-style="italic">C</text>
+    </g>
+
+    <!-- Frame 3: X TL, C center, □ BL -->
+    <rect x="196" y="60" width="12" height="12"/>
+    <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+      <text x="202" y="32">X</text>
+      <text x="227" y="51" font-style="italic">C</text>
+    </g>
+
+    <!-- Frame 4: X center, □ BL, C BR -->
+    <rect x="282" y="60" width="12" height="12"/>
+    <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+      <text x="313" y="51">X</text>
+      <text x="336" y="72" font-style="italic">C</text>
+    </g>
+
+    <!-- Frame 5: C center, X BL, □ BR -->
+    <rect x="418" y="60" width="12" height="12"/>
+    <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+      <text x="399" y="51" font-style="italic">C</text>
+      <text x="374" y="72">X</text>
+    </g>
+    <text x="447" y="53" stroke="none" fill="#047857" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">?</text>
+
+    <!-- Option 1: X TR, C mid-left, □ BR -->
+    <g transform="translate(36,120)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">1</text>
+      <rect width="74" height="64"/>
+      <rect x="56" y="46" width="12" height="12"/>
+      <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+        <text x="61" y="19">X</text>
+        <text x="23" y="38" font-style="italic">C</text>
+      </g>
+    </g>
+    <!-- Option 2: C TR, X center, □ BR -->
+    <g transform="translate(138,120)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">2</text>
+      <rect width="74" height="64"/>
+      <rect x="56" y="46" width="12" height="12"/>
+      <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+        <text x="61" y="19" font-style="italic">C</text>
+        <text x="37" y="38">X</text>
+      </g>
+    </g>
+    <!-- Option 3: C TL, □ TR, X center -->
+    <g transform="translate(240,120)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">3</text>
+      <rect width="74" height="64"/>
+      <rect x="56" y="6" width="12" height="12"/>
+      <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+        <text x="12" y="19" font-style="italic">C</text>
+        <text x="37" y="38">X</text>
+      </g>
+    </g>
+    <!-- Option 4: C TR, □ center, X BR -->
+    <g transform="translate(342,120)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">4</text>
+      <rect width="74" height="64"/>
+      <rect x="31" y="26" width="12" height="12"/>
+      <g font-family="Georgia, serif" font-size="16" fill="#0f172a" stroke="none" text-anchor="middle">
+        <text x="61" y="19" font-style="italic">C</text>
+        <text x="61" y="57">X</text>
+      </g>
+    </g>
+  </g>
+  <text x="230" y="214" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Option figures (A = 1, B = 2, C = 3, D = 4)</text>
+</svg>

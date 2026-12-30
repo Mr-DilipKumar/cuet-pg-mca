@@ -9,7 +9,7 @@ const weeks=['Week 1','Week 2','Week 3','Week 4','Final 2 days'];
 const lessons=days.filter(d=>d.syllabus);
 const ranked=[...lessons].sort((a,b)=>b.recent.length-a.recent.length||a.day-b.day);
 const papers=[2024,2025,2026];
-const recent=QUESTIONS.filter(q=>papers.includes(q.year));
+const recent=QUESTIONS.filter(q=>!q.paper&&papers.includes(q.year));
 const share=n=>(100*n/recent.length).toFixed(1)+'%';
 const dayNumber=n=>String(n).padStart(2,'0');
 const weekOf=d=>Math.floor((d.day-1)/7);

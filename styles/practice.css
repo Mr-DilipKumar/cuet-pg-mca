@@ -1,4 +1,4 @@
-.years {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.years {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .year {display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:20px;margin:0;font-size:14px;line-height:normal;color:var(--gray);transition:.18s}
 .year strong {font:800 32px var(--title);color:var(--ink)}
 .practice {width:100%;color:var(--green);background:var(--mint);text-align:center;font-weight:700;border-radius:10px;padding:9px;margin-top:10px}
@@ -109,7 +109,6 @@ select,.field {border-radius:10px;padding:9px 10px;border:1px solid #cbd5e1;back
 }
 @media(max-width:680px){
   .years,#subject-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .year:first-child {grid-column:1/-1}
   .year {padding:15px;gap:5px;font-size:13px}
   .paper-actions,#languages {width:100%}
   #languages button {flex:1}

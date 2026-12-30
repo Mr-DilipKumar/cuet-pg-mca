@@ -4,7 +4,7 @@
 
 Use the exam switcher in the header to change courses. This is an unofficial study app based on two public Future Iqra courses.
 
-- [CUET-PG](https://futureiqra.in/courses/mca-entrance-exam/CUET-PG/) includes 425 questions from 2022–2026, the syllabus, a 65-topic study tracker, timed mock tests, and Book Studio.
+- [CUET-PG](https://futureiqra.in/courses/mca-entrance-exam/CUET-PG/) includes 500 questions across 6 papers from 2022–2026 (the 5 Future Iqra papers plus **29th March 2026 Shift 1**), the syllabus, a 65-topic study tracker, timed mock tests, and Book Studio.
 - [NIMCET](https://futureiqra.in/courses/mca-entrance-exam/nimcet/) includes 2,400 questions from 2007–2026, English and Hinglish solutions, a 204-topic study tracker, timed mock tests, score planning, 48 flashcards and printable question, formula and shortcut books.
 
 ## CUET-PG 30-day plan
@@ -17,7 +17,9 @@ Lessons use the 2024 and 2025 papers plus selected questions from the two earlie
 
 [Notes](https://mr-dilipkumar.github.io/cuet-pg-mca/notes.html) has an English revision note for every syllabus topic, grouped into the 24 study lessons. Open a topic from the syllabus or use **Read notes** from a study day. Each note includes a key rule, a question with a worked solution, and an exam tip. The lesson links to the same practice set as the study day.
 
-Use the star to bookmark a topic or **Write a note** for your own reminders. Bookmarks and personal text use the local browser keys `cuet:note-bookmarks` and `cuet:note-text`. Clearing the site's browser storage removes them. Print a lesson, the filtered topics or all 106 notes with worked answers. Personal text is excluded from the printout.
+[Computer Science](https://mr-dilipkumar.github.io/cuet-pg-mca/notes.html?filter=cs) opens in **Detailed notes** mode. All 53 topics include a step-by-step example and an original practice question with feedback. Try changing the inputs in [Logic gates](https://mr-dilipkumar.github.io/cuet-pg-mca/notes.html?topic=49) or comparing scheduling policies in [CPU scheduling](https://mr-dilipkumar.github.io/cuet-pg-mca/notes.html?topic=65). **Quick revision** returns to the shorter notes. The browser remembers this setting in `cuet:cs-detail`.
+
+Use the star to bookmark a topic or **Write a note** for your own reminders. Bookmarks and personal text use the local browser keys `cuet:note-bookmarks` and `cuet:note-text`. Clearing the site's browser storage removes them. Print a lesson, the filtered topics, all of Computer Science or all 106 topics with worked answers. **Include detailed Computer Science notes** controls the depth of the printout. Personal text is excluded.
 
 ## NIMCET practice
 

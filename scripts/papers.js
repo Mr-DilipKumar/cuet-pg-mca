@@ -1,23 +1,27 @@
 'use strict';
 const year = Number(params.get('year'));
-const byRecent = [...QUESTIONS].sort((a,b)=>b.year-a.year || a.n-b.n);
+const paperParam = params.get('paper');
+const activePaper = paperParam && paperKeys.includes(paperParam) ? paperParam : years.includes(year) ? String(year) : '';
+const byRecent = [...QUESTIONS].sort((a,b)=>b.year-a.year || paperId(b).localeCompare(paperId(a)) || a.n-b.n);
 const categories = {all:'All subjects',math:subjects.math,cs:subjects.cs,reasoning:'Reasoning & Aptitude'};
+const paperFilter = key => paperMeta[key] ? {paper:key} : {year:key};
 function link(filters) {
   return 'pyqs.html?' + esc(new URLSearchParams(filters).toString());
 }
 function archive() {
-  main.innerHTML = intro('Previous year <span>papers</span>','425 questions across five papers. Choose a year or practise a specific topic.','syllabus.html','Open syllabus') +
-    `<div class="years">${years.map(y=>{
-      const n = QUESTIONS.filter(q=>q.year===y).length;
-      return `<a class="panel year" href="${link({year:y})}">
-        <span class="badge">${y===2026?'Latest paper':y<2024?'Earlier format':'SCQP09'}</span>
-        <strong>${y}</strong><span>${n} MCQs • ${4*n} marks</span><span class="practice">Practise →</span></a>`;
+  main.innerHTML = intro('Previous year <span>papers</span>',`${QUESTIONS.length} questions across ${paperKeys.length} papers. Choose a paper or practise a specific topic.`,'syllabus.html','Open syllabus') +
+    `<div class="years">${paperKeys.map(key=>{
+      const n = paperQuestions(key).length;
+      const info = paperInfo(key);
+      return `<a class="panel year" href="${link(paperFilter(key))}">
+        <span class="badge">${esc(info.badge)}</span>
+        <strong>${esc(info.short)}</strong><span>${n} MCQs • ${4*n} marks</span><span class="practice">Practise →</span></a>`;
     }).join('')}</div>
     <section class="block">
       <div class="heading">
         <div class="eyebrow">Official NTA SCQP09 Family Tree Hierarchy</div>
         <h2>Topic-wise <span>PYQ Explorer</span></h2>
-        <p>All 425 CUET-PG MCA PYQs (2022–2026) arranged by Subject → Chapter → Topic. Choose a branch or topic to practise bilingual questions with solutions and shortcuts.</p>
+        <p>All ${QUESTIONS.length} CUET-PG MCA PYQs (2022–2026) arranged by Subject → Chapter → Topic. Choose a branch or topic to practise bilingual questions with solutions and shortcuts.</p>
       </div>
       <div class="spread explorer">
         <div class="chips">${chips(categories,'all','subject')}</div>
@@ -76,7 +80,7 @@ function topicDialog(item) {
     const picked=answers[q.id];
     const done=Number.isInteger(picked);
     return `<article class="question" data-idx="${i}">
-      <div class="spread"><span><b>Q${i+1}.</b> ${esc(names[q.subject])} • ${esc(item.chapter)}</span><span class="badge">CUET-PG ${q.year} • ${esc(q.level)}</span></div>
+      <div class="spread"><span><b>Q${i+1}.</b> ${esc(names[q.subject])} • ${esc(item.chapter)}</span><span class="badge">CUET-PG ${esc(q.paper?paperInfo(q.paper).short:q.year)} • ${esc(q.level)}</span></div>
       ${promptText(q,lang)}${choices(q,lang,picked,done)}
       ${done?`<p class="feedback ${picked===q.answer?'correct':'incorrect'}">${picked===q.answer?'Correct! +4 marks':'Incorrect. −1 mark'}</p>
        <div class="explain">${explanation(q,lang)}</div><details class="explain"><summary>Shortcut</summary>${explanation(q,lang,'shortcuts')}</details>`:''}
@@ -103,7 +107,7 @@ function topicDialog(item) {
 function practice() {
   const planned=CUET_PLAN.find(d=>d.day===Number(params.get('plan'))&&!d.timed);
   const base = planned ? planPractice(planned).map(id=>questions.get(id)) :
-    year ? QUESTIONS.filter(q=>q.year===year) : byRecent;
+    activePaper ? paperQuestions(activePaper) : byRecent;
   const validSubjects = Object.keys(subjects).filter(id=>base.some(q=>q.subject===id));
   const inUrl = params.get('subject');
   let subject = validSubjects.find(id=>[id,names[id],subjects[id]].includes(inUrl)) || 'all';
@@ -117,7 +121,7 @@ function practice() {
     <div class="spread solver-bar">
       <div class="row">${planned?
         `<a class="small-btn" href="plan.html?day=${planned.day}">← Day ${planned.day} plan</a>${planned.syllabus?`<a class="small-btn" href="notes.html?day=${planned.day}">Read notes</a>`:''}<h2>${esc(planned.title)} · ${base.length} PYQs</h2>`:
-        `<a class="small-btn" href="pyqs.html">← All papers</a><h2>CUET-PG ${year||'Topic-wise'} Solved Paper • SCQP09</h2>`}</div>
+        `<a class="small-btn" href="pyqs.html">← All papers</a><h2>CUET-PG ${activePaper?esc(paperInfo(activePaper).title):'Topic-wise'} Solved Paper • SCQP09</h2>`}</div>
       <div class="row paper-actions">
         <div class="row" id="languages"></div>
         <input id="search" type="search" placeholder="Search questions or topics" aria-label="Search questions or topics">
@@ -141,7 +145,7 @@ function practice() {
       <p class="spread">Unattempted: <b>${s.skipped}</b></p>
       <button class="small-btn reset">Reset Answers</button>
     </div><div class="stat"><b>Quick Paper Navigation</b><p>Jump directly to any past year:</p>
-      <div class="row">${years.map(y=>`<a class="chip ${year===y?'active':''}" href="${link({year:y})}">${y}</a>`).join('')}</div>
+      <div class="row">${paperKeys.map(key=>`<a class="chip ${activePaper===key?'active':''}" href="${link(paperFilter(key))}">${esc(paperInfo(key).short)}</a>`).join('')}</div>
     </div>`;
   }
   function render() {
@@ -157,7 +161,7 @@ function practice() {
     stats();
   }
   function update() {
-    const options={year:year||'all'};
+    const options=activePaper && paperMeta[activePaper] ? {paper:activePaper} : {year:activePaper||'all'};
     if(planned)options.plan=planned.day;
     if (subject!=='all') options.subject=names[subject];
     if (chapter) options.chapter=chapter;
@@ -230,7 +234,7 @@ function practice() {
       btn.setAttribute('aria-pressed',String(saved.has(q.id)));
       if (bookmarkedOnly) render();
     } else if (data.action==='share') {
-      const url = new URL('pyqs.html?year='+q.year+'#q-'+q.id,location.href);
+      const url = new URL('pyqs.html?'+(q.paper?'paper='+encodeURIComponent(q.paper):'year='+q.year)+'#q-'+q.id,location.href);
       if (url.protocol==='file:') url.href='https://futureiqra.in/courses/mca-entrance-exam/CUET-PG/pyqs.html?year='+q.year;
       try {await navigator.clipboard.writeText(url.href);toast('Copied question link');}
       catch {dialog(`<h2>Question link</h2><input type="search" readonly value="${esc(url.href)}"><div class="row"><button class="btn" data-close>Close</button></div>`);}
@@ -239,5 +243,5 @@ function practice() {
   render();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-if (years.includes(year)||params.get('year')==='all') practice();
+if (activePaper||params.get('year')==='all') practice();
 else archive();

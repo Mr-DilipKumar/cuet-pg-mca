@@ -9,11 +9,14 @@ const bookmarkIds=new Set(read('note-bookmarks',[]));
 const personal=read('note-text',{});
 const subjectNames={cs:'Computer Science',math:'Mathematics',reasoning:'Reasoning'};
 const clean=text=>text.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
-const searchable=new Map();
+let csDetail=read('cs-detail',true);
+const searchable=new Map(),detailSearch=new Map();
 for(const d of lessons){
   for(const id of d.syllabus){
     const t=topicList[id-1];
-    searchable.set(id,clean([subjectNames[t.subject],t.chapter,t.topic,d.title,...CUET_NOTES[id]].join(' ')));
+    const table=(NOTE_TABLES[id]||[]).flat(2);
+    searchable.set(id,clean([subjectNames[t.subject],t.chapter,t.topic,d.title,...CUET_NOTES[id],...table].join(' ')));
+    if(CS_NOTES[id])detailSearch.set(id,clean(csSearch(id)));
   }
 }
 
@@ -25,9 +28,9 @@ const labelFor=d=>`Day ${d.day} · ${d.title}`;
 function bookmarkIcon(id){
   return bookmarkIds.has(id)?'★':'☆';
 }
-function renderTable(id){
-  if(!NOTE_TABLES[id])return '';
-  const [caption,[headers,...rows]]=NOTE_TABLES[id];
+function renderTable(id,table=NOTE_TABLES[id]){
+  if(!table)return '';
+  const [caption,[headers,...rows]]=table;
   return `<div class="ref-table" tabindex="0" role="region" aria-label="${esc(caption)}"><table>
     <caption>${esc(caption)}</caption><thead><tr>${headers.map(value=>`<th scope="col">${formula(value)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(([first,...values])=>`<tr><th scope="row">${formula(first)}</th>${values.map(value=>`<td>${formula(value)}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -40,8 +43,11 @@ function referenceLinks(d){
   if(d.subject==='cs'){
     if(d.syllabus.some(n=>n>=42&&n<=58))base.push(['Digital circuits','https://www.allaboutcircuits.com/textbook/digital/']);
     if(d.syllabus.some(n=>n>=59&&n<=74))base.push(['Operating Systems: Three Easy Pieces','https://pages.cs.wisc.edu/~remzi/OSTEP/']);
-    if(d.day===5)base.push(['Deadlock examples','https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html']);
-    if(d.syllabus.some(n=>n>=75))base.push(['Algorithms, 4th edition','https://algs4.cs.princeton.edu/']);
+    if(d.syllabus.includes(42))base.push(['Unicode & UTF-8','https://www.unicode.org/faq/utf_bom.html']);
+    if(d.syllabus.includes(45))base.push(['IEEE arithmetic','https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html']);
+    if(d.syllabus.includes(65))base.push(['CPU scheduling','https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html']);
+    if(d.syllabus.includes(69))base.push(['Deadlock examples','https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/7_Deadlocks.html']);
+    if(d.syllabus.some(n=>n>=75))base.push(['MIT algorithms lectures','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/'],['Open Data Structures','https://opendatastructures.org/ods-java/']);
   }
   if(d.subject==='math'){
     const id=d.syllabus[0];
@@ -51,9 +57,10 @@ function referenceLinks(d){
   }
   return '<div class="refs row"><b>Further reading</b>'+base.map(([text,href])=>`<a target="_blank" rel="noopener" href="${href}">${esc(text)} ↗</a>`).join('')+'</div>';
 }
-function topicCard(id,index,printing=false){
+function topicCard(id,index,printing=false,detailed=csDetail){
   const [title,concept,rule,prompt,solution,tip]=CUET_NOTES[id];
-  return `<article class="note" id="${printing?'paper':'topic'}-${id}" tabindex="-1">
+  const expanded=CS_NOTES[id]&&(!printing||detailed);
+  return `<article class="note${expanded?' cs-long':''}" id="${printing?'paper':'topic'}-${id}" tabindex="-1">
     <div class="spread note-title">
       <h3><span>${padded(index+1)}</span>${esc(title)}</h3>
       ${printing?'':`<button class="bookmark" data-save="${id}" aria-pressed="${bookmarkIds.has(id)}" aria-label="Bookmark ${esc(title)}" title="Bookmark this topic">${bookmarkIcon(id)}</button>`}
@@ -61,15 +68,18 @@ function topicCard(id,index,printing=false){
     <p class="concept">${formula(concept)}</p>
     <div class="key-rule">${formula(rule)}</div>
     ${id===71?'':renderTable(id)}
+    ${expanded?csStudy(id,printing):''}
     <div class="example"><h4>Try it</h4><p>${formula(prompt)}</p>
       ${printing?`<p class="solution"><b>Solution</b> · ${formula(solution)}</p>`:
         `<details><summary>Show working</summary><p class="solution">${formula(solution)}</p>${id===71?renderTable(id):''}</details>`}
       ${id===71&&printing?renderTable(id):''}
     </div>
     <p class="tip"><b>Exam tip</b> ${formula(tip)}</p>
+    ${expanded?csCheck(id,printing):''}
     ${printing?'':`<details class="personal"><summary>${isPersonal(id)?'Edit my note':'+ Write a note'}</summary>
       <textarea rows="3" maxlength="4000" data-personal="${id}" aria-label="My note on ${esc(title)}" placeholder="Add your own example or a reminder…">${esc(personal[id])}</textarea>
       <small>Stored in this browser only. Personal text stays out of the printed notes.</small></details>`}
+    ${!printing&&expanded?'<button class="cs-top" data-top>↑ Back to lesson topics</button>':''}
   </article>`;
 }
 main.innerHTML=`<section id="library">
@@ -100,13 +110,14 @@ function counts(){
 function filters(){
   $('#note-tabs').innerHTML=chips(counts(),scope,'filter');
 }
-function matches(){
+function matches(detailed=csDetail){
   const query=clean($('#query').value).split(' ');
   return lessons.filter(d=>!subjectNames[scope]||d.subject===scope).map(d=>({
     ...d,ids:d.syllabus.filter(id=>{
       if(scope==='saved'&&!bookmarkIds.has(id))return false;
       if(scope==='mine'&&!isPersonal(id))return false;
-      const text=searchable.get(id)+' '+clean(personal[id]||'');
+      const extra=detailed&&detailSearch.get(id);
+      const text=searchable.get(id)+' '+(extra||'')+' '+clean(personal[id]||'');
       return query.every(word=>text.includes(word));
     })
   })).filter(d=>d.ids.length);
@@ -136,11 +147,13 @@ function refreshMenu(){
   }
 }
 function reader(){
+  $('#reader').classList.toggle('cs-quick',!csDetail);
   const index=visible.findIndex(d=>d.day===selected);
   const d=visible[index];
   if(!d){
     const message=$('#query').value?'No topics match this search.':scope==='saved'?'Use the star on a topic to bookmark it for revision.':'Use “Write a note” on a topic to add a reminder here.';
-    $('#reader').innerHTML=`<div class="panel no-results"><h2>No topics to show</h2><p>${message}</p><button class="btn" data-reset>Show all topics</button></div>`;
+    const more=!csDetail&&matches(true).length?'<button class="btn primary" data-depth="full">Search detailed notes</button>':'';
+    $('#reader').innerHTML=`<div class="panel no-results"><h2>No topics to show</h2><p>${message}</p><div class="row">${more}<button class="btn" data-reset>Show all topics</button></div></div>`;
     return;
   }
   const link=(d,text)=>d?`<a class="btn" data-lesson="${d.day}" href="${esc(currentURL(d.day))}">${text}</a>`:'';
@@ -151,6 +164,9 @@ function reader(){
       <h2>${esc(d.title)}</h2></div>
       <a class="btn primary" href="pyqs.html?year=all&amp;plan=${d.day}">Practise ${d.practice.length} PYQs →</a>
     </div>
+    ${d.subject==='cs'?`<div class="cs-depth row" role="group" aria-label="Computer Science reading mode">
+      <button data-depth="full" aria-pressed="${csDetail}">Detailed notes</button>
+      <button data-depth="quick" aria-pressed="${!csDetail}">Quick revision</button></div>`:''}
     <div class="row note-jumps">${d.ids.map(id=>`<a href="${esc(currentURL(d.day,id))}" data-topic="${id}">${esc(CUET_NOTES[id][0])}</a>`).join('')}
       ${filtered?`<button class="chip" data-reset>Show full lesson</button>`:''}</div>
     ${d.ids.map((id,i)=>topicCard(id,i)).join('')}
@@ -220,6 +236,19 @@ main.addEventListener('click',e=>{
     choose(Number(data.lesson)||selected,Number(data.topic));
   }else if(data.filter){
     filter(data.filter,selected);
+  }else if(data.depth){
+    csDetail=data.depth==='full';
+    save('cs-detail',csDetail);
+    if($('#query').value.trim()){
+      filter(scope,selected);
+      $('.cs-depth [aria-pressed=true]')?.focus({preventScroll:true});
+    }else{
+      $('#reader').classList.toggle('cs-quick',!csDetail);
+      for(const button of $$('[data-depth]'))button.setAttribute('aria-pressed',String(button===el));
+    }
+  }else if(el.hasAttribute('data-top')){
+    history.replaceState(null,'',currentURL(selected));
+    moveTo($('#reader'));
   }else if(el.hasAttribute('data-reset')){
     $('#query').value='';
     filter('all',selected);
@@ -232,32 +261,36 @@ main.addEventListener('click',e=>{
     el.setAttribute('aria-pressed',String(bookmarkIds.has(id)));
     $('[data-filter="saved"]').textContent=counts().saved;
     if(scope==='saved')render(selected);
-  }
+  }else handleCsClick(el);
 });
 
-function preparePrint(list){
+function preparePrint(list,detailed=csDetail){
   $('#printed').innerHTML=list.map(d=>`<section class="print-lesson">
     <div class="spread"><b>CUET-PG MCA · SCQP09</b><span>Day ${d.day} · ${esc(subjects[d.subject])}</span></div>
-    <h2>${esc(d.title)}</h2>${d.ids.map((id,i)=>topicCard(id,i,true)).join('')}
+    <h2>${esc(d.title)}</h2>${d.ids.map((id,i)=>topicCard(id,i,true,detailed)).join('')}
     </section>`).join('');
 }
 $('#print-notes').onclick=()=>{
   const group=visible.find(d=>d.day===selected);
+  const allLessons=lessons.map(d=>({...d,ids:d.syllabus}));
   const options={
     lesson:[group?'Current lesson · '+group.syllabus.length+' topics':'Current lesson',group?[{...group,ids:group.syllabus}]:[]],
     filtered:['Matching topics · '+visible.reduce((s,d)=>s+d.ids.length,0),visible],
-    all:['All '+topicList.length+' topics',lessons.map(d=>({...d,ids:d.syllabus}))]
+    cs:['Computer Science · '+Object.keys(CS_NOTES).length+' topics',allLessons.filter(d=>d.subject==='cs')],
+    all:['All '+topicList.length+' topics',allLessons]
   };
   const d=dialog(`<h2>Print revision notes</h2>
     <p>Includes the worked answers. Your personal text stays in this browser.</p>
+    <label class="cs-print"><input id="print-detail" type="checkbox" ${csDetail?'checked':''}> Include detailed Computer Science notes</label>
     <div class="print-options">${Object.entries(options).filter(([key,[,list]])=>list.length&&(key!=='filtered'||scope!=='all'||$('#query').value)).map(([key,[text]])=>
       `<button class="btn" data-print="${key}">${text}</button>`).join('')}</div>
     <div class="row"><button class="btn" data-close>Cancel</button></div>`);
   d.onclick=async e=>{
     if(!e.target.dataset.print)return;
     const printSelection=options[e.target.dataset.print][1];
+    const detailed=$('#print-detail',d).checked;
     d.close();
-    preparePrint(printSelection);
+    preparePrint(printSelection,detailed);
     await document.fonts.ready;
     window.print();
   };

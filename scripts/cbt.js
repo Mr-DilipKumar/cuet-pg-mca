@@ -22,14 +22,14 @@ function pick(list, count) {
   return shuffled.slice(0,count);
 }
 function createTest(mode) {
-  if(years.includes(Number(mode))) return QUESTIONS.filter(q=>q.year===Number(mode));
+  if(paperKeys.includes(String(mode))) return paperQuestions(mode);
   const sample=(subject,n)=>pick(QUESTIONS.filter(q=>q.subject===subject),n);
   return mode==='full'?[...sample('math',20),...sample('cs',35),...sample('reasoning',20)]:sample(mode,25);
 }
 function previewTest(mode,planned) {
   if(nimcet)return previewNimcet(mode);
   const list=planned?planned.practice.map(id=>questions.get(id)):createTest(mode);
-  const title=planned?'Day '+planned.day+' · '+planned.title:presets[mode] || 'CUET-PG '+mode+' Paper';
+  const title=planned?'Day '+planned.day+' · '+planned.title:presets[mode] || paperInfo(mode).label;
   const minutes=list.length*1.2;
   const d=dialog(`<span class="blue">CUET-PG • SCQP09 practice test</span>
     <h2>${esc(title)}</h2>
@@ -68,10 +68,11 @@ function dashboard() {
     <section class="panel previous">
       <h2>Official Previous Year Papers (2022–2026)</h2>
       <p>Attempt authentic NTA papers in full CBT mode with instant scores and bilingual solutions.</p>
-      <div class="mock-years">${years.map(y=>{
-        const n=y>2023?75:100;
-        return `<div><div class="spread"><b>CUET-PG ${y} Paper</b><span class="blue">${n} Qs</span></div>
-        <p>${n*4} Marks • ${n*1.2} Mins • +4 / -1 • EN/HI</p><button data-test="${y}" class="btn">Start ${y} CBT →</button></div>`;
+      <div class="mock-years">${paperKeys.map(key=>{
+        const n=paperQuestions(key).length;
+        const info=paperInfo(key);
+        return `<div><div class="spread"><b>${esc(info.label)}</b><span class="blue">${n} Qs</span></div>
+        <p>${n*4} Marks • ${n*1.2} Mins • +4 / -1 • EN/HI</p><button data-test="${esc(key)}" class="btn">Start ${esc(info.short)} CBT →</button></div>`;
       }).join('')}</div>
     </section>`}
     <section class="analytics panel">

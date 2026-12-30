@@ -1,5 +1,19 @@
 'use strict';
 const years = [...new Set(QUESTIONS.map(q=>q.year))].sort((a,b)=>b-a);
+const paperId = q => q.paper || String(q.year);
+const paperMeta = {
+  '2026-s1': {title:'2026 · Shift 1', short:'2026 S1', badge:'29 Mar · Shift 1', label:'CUET-PG 2026 (29 Mar Shift 1)'}
+};
+const paperKeys = [...new Set(QUESTIONS.map(paperId))].sort((a,b)=>{
+  const ya = Number(a.slice(0,4)), yb = Number(b.slice(0,4));
+  return yb - ya || b.localeCompare(a);
+});
+const paperQuestions = key => QUESTIONS.filter(q=>paperId(q)===String(key));
+const paperInfo = key => paperMeta[key] || {
+  title:String(key), short:String(key),
+  badge:Number(key)===2026?'SCQP09 · Archive':Number(key)<2024?'Earlier format':'SCQP09',
+  label:'CUET-PG '+key+' Paper'
+};
 const nimcetMarks = {math:12,reasoning:6,cs:6,english:4};
 const marksFor = q => nimcet ? nimcetMarks[q.subject] : 4;
 const markLabel = q => '+'+marksFor(q)+' / −'+marksFor(q)/4;
@@ -71,7 +85,7 @@ function questionCard(q,lang,answers,saved,open='') {
   return `<article class="question" data-id="${q.id}" id="q-${q.id}">
     <div class="tools row"><button data-action="share" title="Copy question link" aria-label="Copy question link">${icon('share')}</button>
     <button data-action="bookmark" aria-label="Bookmark question ${q.n}" aria-pressed="${saved.has(q.id)}">${saved.has(q.id)?'★':'☆'}</button></div>
-    <div class="row meta"><b>Q.${q.n}</b><span>${q.year}</span><span>${esc(q.subject==='other'?q.category:names[q.subject])}</span>
+    <div class="row meta"><b>Q.${q.n}</b><span>${esc(q.paper?paperInfo(q.paper).short:q.year)}</span><span>${esc(q.subject==='other'?q.category:names[q.subject])}</span>
       <span>${esc(q.chapter)}</span><span>${esc(q.topic)}</span><span>${markLabel(q)} Marks</span>
       ${nimcet?`<span>${esc(q.level)}</span>${q.unit?'':'<span>Legacy</span>'}${q.repeated?'<span>Repeated</span>':''}`:''}</div>
     ${promptText(q,lang)}

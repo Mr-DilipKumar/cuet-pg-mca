@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 225" role="img" aria-label="Five-frame figure series with three shapes on the main diagonal in each box, followed by four numbered option boxes">
+  <rect width="460" height="225" fill="#ffffff"/>
+  <g fill="none" stroke="#1e293b" stroke-width="1.3">
+    <!-- Top 5 series frames: each 74x58, starting x=18, y=14, gap 12 -->
+    <rect x="18" y="14" width="74" height="58"/>
+    <rect x="104" y="14" width="74" height="58"/>
+    <rect x="190" y="14" width="74" height="58"/>
+    <rect x="276" y="14" width="74" height="58"/>
+    <rect x="362" y="14" width="74" height="58"/>
+    <!-- Frame 1: square (TL), up-triangle (C), vertical rect (BR) -->
+    <rect x="25" y="21" width="12" height="12"/>
+    <polygon points="55,34 45,51 65,51"/>
+    <rect x="73" y="47" width="11" height="19"/>
+    <!-- Frame 2: horiz rect (TL), diamond (C), down-triangle (BR) -->
+    <rect x="110" y="22" width="19" height="10"/>
+    <polygon points="141,34 150,43 141,52 132,43"/>
+    <polygon points="154,48 172,48 163,65"/>
+    <!-- Frame 3: up-triangle (TL), vertical rect (C), square (BR) -->
+    <polygon points="205,21 196,36 214,36"/>
+    <rect x="222" y="33" width="11" height="20"/>
+    <rect x="245" y="53" width="12" height="12"/>
+    <!-- Frame 4: diamond (TL), down-triangle (C), horiz rect (BR) -->
+    <polygon points="292,20 301,29 292,38 283,29"/>
+    <polygon points="304,35 322,35 313,52"/>
+    <rect x="325" y="55" width="19" height="10"/>
+    <!-- Frame 5: vertical rect (TL), square (C), up-triangle (BR) -->
+    <rect x="369" y="21" width="11" height="20"/>
+    <rect x="393" y="37" width="12" height="12"/>
+    <polygon points="419,49 410,65 428,65"/>
+    <!-- Dashed next box indicator -->
+    <text x="447" y="49" stroke="none" fill="#047857" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">?</text>
+
+    <!-- Option boxes row: 4 boxes 74x58 -->
+    <!-- Option 1: down-triangle (TL), horiz rect (C), square (BR) -->
+    <g transform="translate(36,118)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">1</text>
+      <rect width="74" height="58"/>
+      <polygon points="7,7 25,7 16,23"/>
+      <rect x="28" y="25" width="19" height="10"/>
+      <rect x="55" y="40" width="12" height="12"/>
+    </g>
+    <!-- Option 2: down-triangle (TL), vertical rect (C), diamond (BR) -->
+    <g transform="translate(138,118)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">2</text>
+      <rect width="74" height="58"/>
+      <polygon points="7,7 25,7 16,23"/>
+      <rect x="32" y="20" width="11" height="20"/>
+      <polygon points="58,34 67,43 58,52 49,43"/>
+    </g>
+    <!-- Option 3: up-triangle (TL), horiz rect (C), diamond (BR) -->
+    <g transform="translate(240,118)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">3</text>
+      <rect width="74" height="58"/>
+      <polygon points="16,7 7,23 25,23"/>
+      <rect x="28" y="25" width="19" height="10"/>
+      <polygon points="58,34 67,43 58,52 49,43"/>
+    </g>
+    <!-- Option 4: down-triangle (TL), horiz rect (C), diamond (BR) -->
+    <g transform="translate(342,118)">
+      <text x="37" y="-10" stroke="none" fill="#334155" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">4</text>
+      <rect width="74" height="58"/>
+      <polygon points="7,7 25,7 16,23"/>
+      <rect x="28" y="25" width="19" height="10"/>
+      <polygon points="58,34 67,43 58,52 49,43"/>
+    </g>
+  </g>
+  <text x="230" y="208" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">Option figures (A = 1, B = 2, C = 3, D = 4)</text>
+</svg>
